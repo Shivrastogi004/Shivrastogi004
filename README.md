@@ -1,4 +1,4 @@
-<a href="https://shivrastogi004.github.io/Shivrastogi004/"><img src="assets/hero.svg" width="100%" alt="Shiv Rastogi, full-stack AI engineer. Building GrowthIQ at MarketsandMarkets, Bangalore."></a>
+<a href="https://my-portfolio-six-pi-37.vercel.app/"><img src="assets/hero.svg" width="100%" alt="Shiv Rastogi, full-stack AI engineer. Building GrowthIQ at MarketsandMarkets, Bangalore."></a>
 
 <p>
 <a href="https://my-portfolio-six-pi-37.vercel.app"><img src="assets/btn-portfolio.svg" alt="Open my portfolio"></a>
@@ -10,9 +10,9 @@ I build AI products end to end: the chat window people type into, the backend th
 
 ## Walk through my story in 3D
 
-Scroll and I walk you through it, one full-screen chapter at a time. At the end, point at anything and I'll show you. **[Start the story](https://shivrastogi004.github.io/Shivrastogi004/)**
+Scroll and I walk you through it, one full-screen chapter at a time. At the end, point at anything and I'll show you. **[Start the story](https://my-portfolio-six-pi-37.vercel.app/)**
 
-<a href="https://shivrastogi004.github.io/Shivrastogi004/"><img src="assets/play-3d.webp" width="100%" alt="Preview of the 3D story: Shiv waves, walks through his internships month by month, then shows RAG, the GrowthIQ chat, AI agents, a 70% speedup, a drone and a basketball shot. Click to open."></a>
+<a href="https://my-portfolio-six-pi-37.vercel.app/"><img src="assets/play-3d.webp" width="100%" alt="Preview of the 3D story: Shiv waves, walks through his internships month by month, then shows RAG, the GrowthIQ chat, AI agents, a 70% speedup, a drone and a basketball shot. Click to open."></a>
 
 ## How I work
 

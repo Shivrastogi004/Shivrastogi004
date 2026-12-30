@@ -26,6 +26,7 @@ section p{margin-top:24px;font-size:clamp(1.08rem,1.45vw,1.4rem);line-height:1.4
 #top p{font-weight:650;font-size:clamp(1.15rem,1.8vw,1.7rem)}
 #when{font-weight:650;min-height:4.4em}#when b{display:block;font-size:1.6em;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}
 #play{pointer-events:none}
+section ul{list-style:none;padding:0;margin-top:24px;font-size:clamp(1rem,1.3vw,1.25rem);line-height:1.35;display:grid;gap:10px}li a,li b{font-weight:750;margin-right:.35em}#projects>*,#research>*{max-width:min(560px,44vw)}
 #career{justify-content:flex-start;padding-top:clamp(76px,13vh,130px)}#career>*{max-width:min(860px,58vw)}#career p{margin-top:18px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 header{position:fixed;z-index:3;inset:0 0 auto;padding:calc(20px + env(safe-area-inset-top)) var(--gut) 0;display:flex;justify-content:space-between;gap:16px;pointer-events:none}
@@ -52,7 +53,7 @@ body[data-at="play"] .next{display:none}
 #chips button:hover,#chips button[aria-pressed=true]{background:var(--red)}
 body:not([data-at="play"]) :is(#say,#chips){visibility:hidden;opacity:0}
 @media(max-width:760px){
- section,#career{justify-content:flex-start;padding-top:calc(82px + env(safe-area-inset-top))}section>*,#career>*{max-width:none}
+ section,#career{justify-content:flex-start;padding-top:calc(82px + env(safe-area-inset-top))}section>*,#career>*,#projects>*,#research>*{max-width:none}section ul{margin-top:12px;gap:5px;font-size:1rem}
  h1{font-size:clamp(3rem,17vw,5.4rem)}h2{font-size:clamp(2rem,9.6vw,3.2rem)}section p{margin-top:12px;font-size:1.05rem}
  .rail{display:none}.links{gap:14px}
  #say{top:calc(64px + env(safe-area-inset-top));left:16px;width:calc(100vw - 32px);transform:none!important}
@@ -75,6 +76,19 @@ body.flat{--fg:#fff}.flat canvas,.flat #say,.flat #chips{display:none}.flat sect
 <section id="speed"><h2>70% less time</h2><p>Market sizing was done by hand. I turned the rules into an engine, then made it fast with gevent and Redis. I trace and benchmark LLM work with Langfuse.</p></section>
 <section id="drone"><h2>Before that, I taught machines to see</h2><p>Object detection from drones at CSIR-CSIO, and depth from video at Samsung PRISM with 30% less compute.</p></section>
 <section id="hoop"><h2>Even basketball shots</h2><p>Our team's system classifies shots in real time with 92% accuracy, and we filed a patent application. <a href="https://github.com/Shivrastogi004/Basketball_Shooting_analysis">See the code</a></p></section>
+<section id="projects"><h2>Projects you can open</h2><ul>
+<li><a href="https://fin-track-financial-tracking-platfo.vercel.app">FinTrack</a> AI personal finance for students</li>
+<li><a href="https://finsim-ai-trading-simulator.vercel.app">FinSim</a> Paper trading with AI insights</li>
+<li><a href="https://b-role-scout.vercel.app">B-Roll Scout</a> Plans video shots with AI</li>
+<li><a href="https://github.com/Shivrastogi004/Diabetic_Retinopathy_Detection_RETINA-VISTA">Retina-Vista</a> Grades eye disease from photos</li>
+<li><a href="https://github.com/Shivrastogi004/Ai_Personal_Tutor">AI Personal Tutor</a> Adapts to each learner</li></ul></section>
+<section id="research"><h2>Papers, a patent filing, three podiums</h2><ul>
+<li><b>IEEE ICBMESH</b> Brain tumour classification</li>
+<li><b>Springer ICCIDS</b> Painted-surface defects</li>
+<li><b>Patent application</b> Basketball shot analysis</li>
+<li><b>Hackathons</b> 1st at one, 3rd at two</li>
+<li><b>9.88 CGPA</b> B.Tech Computer Science, SRM</li>
+<li><a href="https://my-portfolio-six-pi-37.vercel.app/classic.html">See the full details</a></li></ul></section>
 <section id="play"><h2 class="sr">Your turn to explore</h2></section>
 </main>
 <nav class="rail" aria-label="Chapters"></nav>

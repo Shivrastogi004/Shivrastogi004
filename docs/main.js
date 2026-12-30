@@ -3,6 +3,7 @@ import { C, toon, part, makeShiv } from './shiv.js';
 
 const $ = s => document.querySelector(s), say = $('#say'), canvas = $('#c'), params = new URLSearchParams(location.search);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(hover: none)').matches;
+const SHOTS = { fintrack: 'shots/fintrack.webp', finsim: 'shots/finsim.webp', broll: 'shots/broll.webp' };
 const REPO = 'https://github.com/Shivrastogi004/';
 const INFO = {
   reports: ['RAG on real reports', 'RAG', 'At MarketsandMarkets I build RAG over the research reports the company has already published, so the AI answers from that research.'],
@@ -13,7 +14,7 @@ const INFO = {
   hoop: ['Reading every shot', 'Basketball AI', 'A team project that classifies basketball shots in real time with 92% accuracy. We filed a patent application for it.', REPO + 'Basketball_Shooting_analysis', 'See the code'],
 };
 const RED = '#b0162f', GREY = '#d3d3d5', PALE = '#f1f1f2';
-const PAGES = [['top', RED], ['career', GREY], ['reports', RED], ['chat', GREY], ['agents', PALE], ['speed', RED], ['drone', GREY], ['hoop', RED], ['play', GREY]];
+const PAGES = [['top', RED], ['career', GREY], ['reports', RED], ['chat', GREY], ['agents', PALE], ['speed', RED], ['drone', GREY], ['hoop', RED], ['projects', GREY], ['research', RED], ['play', GREY]];
 const secs = PAGES.map(([id]) => document.getElementById(id)), rail = $('.rail'), next = $('.next');
 secs.forEach((el, i) => { const a = document.createElement('a'); a.href = '#' + el.id; a.setAttribute('aria-label', el.querySelector('h1,h2').innerText.replace(/\s+/g, ' ')); rail.append(a); });
 const go = el => el.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
@@ -54,11 +55,11 @@ function start() {
   const sh = new T.Mesh(new T.PlaneGeometry(220, 60), new T.ShadowMaterial({ opacity: .22 })); sh.rotation.x = -Math.PI / 2; sh.position.y = .004; sh.receiveShadow = true; scene.add(sh);
 
   const box = (w, h, d) => new T.BoxGeometry(w, h, d), S = {}, hits = [];
-  const X = { reports: -6.5, chat: -4.15, agents: -1.85, speed: 1.9, drone: 4.2, hoop: 6.45 };
+  const X = { reports: -6.5, chat: -4.15, agents: -1.85, speed: 1.9, drone: 4.2, hoop: 6.45, projects: 10, research: 13.5 }, SOLO = ['projects', 'research'];
   for (const k in X) {
     const g = new T.Group(); g.position.set(X[k], 0, -1.5); scene.add(g);
     const pad = new T.Mesh(new T.CylinderGeometry(1.12, 1.12, .07, 48), toon('#ffffff')); pad.position.y = .035; pad.receiveShadow = true; g.add(pad);
-    const hit = new T.Mesh(box(2.5, 3.4, 2.4), new T.MeshBasicMaterial({ visible: false })); hit.position.y = 1.6; hit.userData.k = k; g.add(hit); hits.push(hit); S[k] = { g, pad, on: 0, size: 0, vel: 0, tick() {} };
+    const hit = new T.Mesh(box(2.5, 3.4, 2.4), new T.MeshBasicMaterial({ visible: false })); hit.position.y = 1.6; hit.userData.k = k; if (!SOLO.includes(k)) { g.add(hit); hits.push(hit); } S[k] = { g, pad, on: 0, size: 0, vel: 0, tick() {} };
   }
   const add = (k, ...m) => S[k].g.add(...m);
 
@@ -99,6 +100,18 @@ function start() {
     const objs = [[-.55, .2, C.white], [.1, -.1, C.red], [.6, .3, C.ink]].map(([x, z, c]) => { const m = part(box(.26, .26, .26), c, x, .2, z); const f = new T.LineSegments(new T.EdgesGeometry(box(.4, .4, .4)), new T.LineBasicMaterial({ color: C.red })); m.add(f); m.f = f; add('drone', m); return m; });
     S.drone.tick = (t, on) => { const x = Math.sin(t * 1.3) * .6 * on; d.position.set(x + on * .2, .78 + on * 1.25 + Math.sin(t * 2.2) * .05, 0); d.rotation.z = -Math.cos(t * 1.3) * .14 * on; rot.forEach(r => r.rotation.y = t * (3 + on * 30)); cone.visible = on > .4; objs.forEach(o => { o.f.visible = on > .5 && Math.abs(o.position.x - x - .2) < .42; }); };
   }
+  { // projector screen with real screenshots
+    const mat = new T.MeshBasicMaterial({ color: '#17161a' }), load = new T.TextureLoader(), pics = ['fintrack', 'finsim', 'broll'].map(n => load.load(new URL(SHOTS[n], location.href).href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; }));
+    const scr = new T.Group(); scr.position.set(.15, 1.85, 0); scr.add(part(box(2.75, 1.66, .12), C.ink)); const face = new T.Mesh(new T.PlaneGeometry(2.58, 1.47), mat); face.position.z = .065; scr.add(face); add('projects', scr, part(new T.CylinderGeometry(.08, .08, 1, 16), C.ink, .15, .55, -.02), part(new T.CylinderGeometry(.5, .55, .08, 32), C.ink, .15, .11, 0));
+    S.projects.tick = t => { const n = Math.floor(t / 2.6) % 3, f = calm ? 1 : Math.min(1, (t % 2.6) * 3.2); if (pics[n].image) { if (mat.map !== pics[n]) { mat.map = pics[n]; mat.color.set('#fff'); mat.needsUpdate = true; } } scr.scale.x = .06 + .94 * f; };
+  }
+  { // trophy, with two papers circling it
+    const gold = '#e0a83a', cup = new T.Group(); cup.add(part(new T.LatheGeometry([[.001, 1], [.16, 1], [.1, 1.12], [.08, 1.3], [.3, 1.5], [.46, 1.85], [.5, 2.25], [.44, 2.25], [.38, 1.9], [.001, 1.6]].map(p => new T.Vector2(...p)), 36), toon(gold, { side: T.DoubleSide })));
+    for (const s of [-1, 1]) cup.add(part(new T.TorusGeometry(.2, .045, 10, 28), gold, s * .56, 1.96, 0)); add('research', cup, part(box(.95, .3, .95), C.ink, 0, .22, 0), part(box(.7, .6, .7), C.white, 0, .68, 0));
+    const one = document.createElement('canvas'); one.width = one.height = 128; const g = one.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 128); g.fillStyle = C.ink; g.font = '850 96px Archivo, sans-serif'; g.textAlign = 'center'; g.fillText('1', 64, 98); const ot = new T.CanvasTexture(one); ot.colorSpace = T.SRGBColorSpace; const pl = new T.Mesh(new T.PlaneGeometry(.5, .5), new T.MeshBasicMaterial({ map: ot })); pl.position.set(0, .68, .356); add('research', pl);
+    const papers = [0, 1].map(i => { const m = part(box(.42, .56, .02), C.white); for (let j = 0; j < 4; j++) m.add(part(box(j ? .28 : .3, j ? .03 : .07, .01), j ? '#a9a9ae' : C.red, 0, .18 - j * .1, .016, false)); add('research', m); return m; });
+    S.research.tick = (t, on) => { cup.rotation.y = t * .8 * on; papers.forEach((m, i) => { const a = t * .9 + i * Math.PI; m.position.set(Math.cos(a) * .98, 1.75 + Math.sin(t * 2 + i) * .1, Math.sin(a) * .5); m.rotation.y = -Math.cos(a) * .3; m.scale.setScalar(Math.max(.001, on)); }); };
+  }
   let ballM; { // hoop
     add('hoop', part(new T.CylinderGeometry(.07, .09, 2.5, 16), C.ink, .5, 1.25, -.4), part(box(1.35, .92, .08), C.white, .1, 2.72, -.3), part(box(.5, .36, .02), C.red, .1, 2.62, -.25, false), part(box(.4, .26, .03), C.white, .1, 2.62, -.245, false));
     const ring = part(new T.TorusGeometry(.28, .032, 12, 36).rotateX(Math.PI / 2), C.red, .1, 2.42, .06); add('hoop', ring);
@@ -125,7 +138,7 @@ function start() {
   choose = k => { if (PAGES[page][0] !== 'play' || k === want) return; want = k; at = spot(k); arrived = false; speak(k); talkT = 0; };
   function enter(i) {
     page = i; mark(i); const [id, bg] = PAGES[i]; wipe.a.value = wipe.b.value; wipe.b.value = rgb(bg); wipe.p.value = 0; arrived = false; talkT = 0; walkX = 0;
-    if (id in X) { want = id; at = new T.Vector3(X[id] + (X[id] < 0 ? 1 : -1) * (id === 'hoop' ? 1.95 : 1.8), 0, .3); }
+    if (id in X) { want = id; at = new T.Vector3(X[id] + (X[id] < 0 ? 1 : -1) * (id === 'hoop' ? 1.95 : id === 'projects' ? 2.05 : 1.8), 0, .3); }
     else if (id === 'career') { want = id; at = new T.Vector3(sx(0), 0, .6); }
     else { want = null; at = id === 'play' ? new T.Vector3(0, 0, 1.5) : new T.Vector3(-30, 0, .45); if (id === 'play') greet(); }
   }
@@ -142,6 +155,8 @@ function start() {
     chat: t => ({ aLx: -1.45, aLz: -.7 + Math.sin(t * 3) * .05, fL: -.12, aRx: 0, aRz: .15, fR: -.3 }),
     agents: t => ({ aLx: -2.1 + Math.sin(t * 4) * .3, aLz: -.5, fL: -.6, aRx: -2.1 - Math.sin(t * 4) * .3, aRz: .5, fR: -.6 }),
     speed: t => ({ aLx: Math.sin(t * 15) * 1, aLz: -.1, fL: -1.6, aRx: -Math.sin(t * 15) * 1, aRz: .1, fR: -1.6 }),
+    projects: t => ({ aRx: -1.45, aRz: .7 + Math.sin(t * 3) * .05, fR: -.12, aLx: 0, aLz: -.15, fL: -.3 }),
+    research: t => ({ aLx: 0, aLz: -2.5 + Math.sin(t * 6) * .12, fL: -.3, aRx: 0, aRz: 2.5 - Math.sin(t * 6) * .12, fR: -.3 }),
     drone: t => ({ aRx: -2.35, aRz: -.1, fR: -.15, aLx: -.2, aLz: -.75, fL: -1.7 }),
     hoop: (t, u) => u < .3 ? { aLx: -1.5, aLz: .12, fL: -1.5, aRx: -1.5, aRz: -.12, fR: -1.5 } : { aLx: -2.7, aLz: .05, fL: -.15, aRx: -2.7, aRz: -.05, fR: -.15 },
   };
@@ -174,15 +189,15 @@ function start() {
     const target = walk ? { aLx: sw * .9, aLz: -.12, fL: -.7, aRx: -sw * .9, aRz: .12, fR: -.7 } : hop > 0 ? { aLx: 0, aLz: -2.6, fL: -.2, aRx: 0, aRz: 2.6, fR: -.2 } : (POSES[want || 'hello'])(t, shot);
     for (const k in now) now[k] += (target[k] - now[k]) * Math.min(1, dt * (run ? 24 : 12));
     J.armL.rotation.set(now.aLx, 0, now.aLz); J.armR.rotation.set(now.aRx, 0, now.aRz); J.foreL.rotation.x = now.fL; J.foreR.rotation.x = now.fR; if (!want && !walk) { J.foreR.rotation.set(0, 0, now.fR * .9 + .2); } else J.foreR.rotation.z = 0;
-    J.fingerL.visible = !walk && (want === 'chat' || want === 'reports'); J.fingerR.visible = !walk && want === 'drone';
+    J.fingerL.visible = !walk && (want === 'chat' || want === 'reports'); J.fingerR.visible = !walk && (want === 'drone' || want === 'projects');
     // head follows the pointer, or what he is showing
     const up = want === 'drone' && arrived ? -.34 : want === 'hoop' && arrived ? -.28 : 0;
     J.head.rotation.y += ((walk ? 0 : want === 'hoop' ? 0 : (calm ? 0 : mouse.x * .4) - yaw * .55) - J.head.rotation.y) * Math.min(1, dt * 8);
     J.head.rotation.x += ((up || (calm ? 0 : -mouse.y * .16)) - J.head.rotation.x) * Math.min(1, dt * 8); J.head.rotation.z = Math.sin(t * 1.4) * .035;
-    moodNow = hop > 0 || (want === 'agents' || want === 'career') && arrived && !walk ? 'happy' : (walk || run || want === 'hoop' && shot < .5) ? 'focus' : 'smile';
+    moodNow = hop > 0 || (want === 'agents' || want === 'career' || want === 'research') && arrived && !walk ? 'happy' : (walk || run || want === 'hoop' && shot < .5) ? 'focus' : 'smile';
     const talking = talkT < 4.5 && !calm; shiv.face.draw({ mood: moodNow, blink: !calm && T0 % 3.7 > 3.58, open: talking ? Math.round((.5 + .5 * Math.sin(T0 * 14)) * 4) / 5 : moodNow === 'focus' ? 0 : .8, lx: calm ? 0 : T.MathUtils.clamp(mouse.x * 9 - yaw * 4, -5, 5), ly: calm ? 0 : -mouse.y * 4 });
     // things
-    for (const k in S) { const s = S[k], to = k === want && arrived ? 1 : 0, big = id === 'play' || k === id ? 1 : 0;
+    for (const k in S) { const s = S[k], to = k === want && arrived ? 1 : 0, big = k === id || id === 'play' && !SOLO.includes(k) ? 1 : 0;
       if (calm) s.size = big; else { s.vel += ((big - s.size) * 110 - s.vel * 12) * dt; s.size += s.vel * dt; } s.g.visible = s.size > .02; s.g.scale.setScalar(Math.max(.001, s.size)); s.on = calm ? to : s.on + (to - s.on) * Math.min(1, dt * 5); s.tick(t, s.on); s.pad.material.color.set(k === want && id === 'play' ? C.red : '#ffffff'); }
     months.forEach((m, i) => { const to = id === 'career' && arrived && i <= walkX / .6 + .01 ? 1 : 0; if (calm) m.s = to; else { m.v += ((to - m.s) * 130 - m.v * 11) * dt; m.s += m.v * dt; } m.up.scale.setScalar(Math.max(.001, m.s)); m.g.visible = page < 2; });
     ballM.visible = S.hoop.size > .6;
@@ -194,7 +209,7 @@ function start() {
     // camera: close on each chapter, wide for the last one
     const play = id === 'play', st = id in X; let gx, gy, fy, gd, ox, oy;
     if (play) { gd = narrow ? 15.5 : Math.max(13.5, 8.35 / Math.tan(T.MathUtils.degToRad(15)) / cam.aspect * .93); gx = narrow ? me.position.x * .9 + (want ? X[want] * .1 : 0) : calm ? 0 : mouse.x * .5; gy = 3.9; fy = narrow ? 1.75 : 2.35; ox = oy = 0; }
-    else { gx = st ? (X[id] + at.x) / 2 : id === 'career' ? me.position.x + (arrived ? 0 : (at.x - me.position.x) * .5) : -30; gd = id === 'top' ? 8 : id === 'career' ? 11.5 : 10; if (narrow) gd *= st ? 1.55 : 1.35; else gd *= Math.max(1, 1.5 / cam.aspect); gy = 2.7; fy = 1.62; ox = narrow ? 0 : id === 'top' ? .23 : .21; oy = narrow ? .17 : id === 'career' ? .15 : .02; }
+    else { gx = st ? (X[id] + at.x) / 2 : id === 'career' ? me.position.x + (arrived ? 0 : (at.x - me.position.x) * .5) : -30; gd = id === 'top' ? 8 : id === 'career' ? 11.5 : 10; if (narrow) gd *= id === 'projects' ? 1.95 : st ? 1.55 : 1.35; else gd *= Math.max(1, 1.5 / cam.aspect); gy = 2.7; fy = 1.62; ox = narrow ? 0 : id === 'top' ? .23 : .21; oy = narrow ? .17 : id === 'career' ? .15 : .02; }
     const e = (o, k, to, v) => { o[k] = o[k] === undefined || calm ? to : o[k] + (to - o[k]) * Math.min(1, dt * v); };
     e(view, 'x', gx, id === 'career' && arrived ? 6 : 3.4); e(view, 'y', gy, 3.4); e(view, 'f', fy, 3.4); e(view, 'd', gd, 3); e(view, 'ox', ox, 3); e(view, 'oy', oy, 3);
     const sway = calm || play ? 0 : mouse.x * .45; cam.position.set(view.x + sway, view.y + (calm ? 0 : mouse.y * .3), view.d); look.set(play && !narrow ? view.x * .4 : view.x, view.f, 0); cam.lookAt(look);
@@ -208,7 +223,7 @@ function start() {
     }
   }
   function loop(n) { const dt = Math.min(.05, (n - prev) / 1000); prev = n; frame(dt); requestAnimationFrame(loop); }
-  const show = params.get('show'), first = (params.has('page') && secs[+params.get('page')]) || (show in INFO ? secs[8] : location.hash && $(location.hash)); if (first) first.scrollIntoView({ behavior: 'instant' });
+  const show = params.get('show'), first = (params.has('page') && secs[+params.get('page')]) || (show in INFO ? secs[secs.length - 1] : location.hash && $(location.hash)); if (first) first.scrollIntoView({ behavior: 'instant' });
   if (show in INFO) { frame(.01, false); choose(show); }
   const skip = +params.get('t'); if (skip) for (let i = 0; i < skip * 30; i++) frame(1 / 30, i > skip * 30 - 2);   // ?show=chat&t=4 jumps ahead, used for previews
   if (!params.has('still')) requestAnimationFrame(loop);
