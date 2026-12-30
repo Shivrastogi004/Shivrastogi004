@@ -8,7 +8,24 @@
 
 I build AI products end to end: the chat window people type into, the backend that streams the answer, and the agents that do the work in between. Before that I did computer vision research, which led to two published papers and a patent application.
 
+## How I work
+
+How market sizing went from manual work to a question you can type, in five panels.
+
+<img src="assets/story-0.svg" width="100%" alt="An anime-style Shiv waves: Hi, I'm Shiv. This is how I work. Listen, plan, build, speed up, ship.">
+
+<p>
+<img src="assets/story-1.svg" width="400" alt="1. Listen. The research team says: we do all of this by hand. Shiv answers: show me how.">
+<img src="assets/story-2.svg" width="400" alt="2. Plan. Shiv maps it on a whiteboard: sizing rules, market data, clear answer.">
+<img src="assets/story-3.svg" width="400" alt="3. Build. Shiv codes with React, Node.js, Python and MongoDB.">
+<img src="assets/story-4.svg" width="400" alt="4. Speed up. 70% less time with gevent and Redis.">
+</p>
+
+<img src="assets/story-5.svg" width="100%" alt="5. Ship. A user asks how big a market is and the chat widget answers. Shiv: Now anyone can just ask.">
+
 ## Experience, month by month
+
+<img src="assets/guide-experience.svg" width="100%" alt="Shiv: First, where I've been. Four internships, then full time.">
 
 <img src="assets/career.svg" width="100%" alt="Timeline, one dot per month. Samsung PRISM, August 2024 to January 2025. CSIR-CSIO, February 2025 to June 2026. Intel, February to April 2025. MarketsandMarkets internship, September 2025 to June 2026. MarketsandMarkets full time, July 2026 to now.">
 
@@ -37,6 +54,8 @@ I build AI products end to end: the chat window people type into, the backend th
 </details>
 
 ## GrowthIQ at MarketsandMarkets
+
+<img src="assets/guide-growthiq.svg" width="100%" alt="Shiv: Now, what I'm building. Ask a market question and watch.">
 
 [GrowthIQ](https://www.marketsandmarkets.com/GrowthIQ/index_static.asp) is an AI-powered market research platform. I joined as an intern in September 2025 and became a full-time engineer in July 2026.
 
@@ -84,6 +103,8 @@ A generator that turns client transcript data in Excel into formatted PowerPoint
 
 ## Skills, and where I used them
 
+<img src="assets/guide-skills.svg" width="100%" alt="Shiv: No skill bars here. Each line leads to real work.">
+
 The map lights up one place at a time and shows the skills behind it.
 
 <img src="assets/skills.svg" width="100%" alt="Skill map. GrowthIQ: RAG, agents, generative AI, Python, FastAPI, Node.js, WebSockets, Celery, gevent, MongoDB, Redis, React, Next.js, TypeScript. AI web apps: generative AI, React, Next.js, TypeScript, Firebase. AI tutor: generative AI, Python, FastAPI, TensorFlow. Vision projects: Python, TensorFlow, OpenCV, MediaPipe.">
@@ -104,7 +125,7 @@ The map lights up one place at a time and shows the skills behind it.
 
 ## Projects
 
-Select a card to open the code.
+<img src="assets/guide-projects.svg" width="100%" alt="Shiv: Want to see code? Pick any card below.">
 
 <p>
 <a href="https://github.com/Shivrastogi004/FinTrack_Financial_Tracking_Platform"><img src="assets/fintrack.svg" width="400" alt="FinTrack: AI personal finance for students"></a>
@@ -127,5 +148,7 @@ Try them live: [FinTrack](https://fin-track-financial-tracking-platfo.vercel.app
 - **3rd prize**, Ossome Hacks '25
 
 ## Get in touch
+
+<img src="assets/guide-contact.svg" width="100%" alt="Shiv: That's my story. What are you building?">
 
 If you are hiring for AI or full-stack engineering, email me at [rastogishiv004@gmail.com](mailto:rastogishiv004@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/shiv-rastogi-8285a5239/).

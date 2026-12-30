@@ -246,5 +246,87 @@ def work():
     art = ''.join(dots(l, c, f'class="dp" style="--d:{d}px"') for l, c, d in zip(layers, ['#dd7e8d', '#f3c3ca', WHITE], [2, 6, 11]))
     card('work-depth.svg', 'Depth from video', 'Samsung PRISM, 30% less compute', RED, WHITE, art, '.dp{animation:dp 5s ease-in-out infinite alternate}@keyframes dp{from{transform:translateX(calc(var(--d)*-1))}to{transform:translateX(var(--d))}}')
 
+
+# ---------- the story: an anime Shiv shows how he works
+import character as ch
+WAVE = ([(150, 226), (262, 262), (244, 130)], 'open', 4, 'wv')
+STORY = ch.CSS + ('.wv{transform-origin:230px 240px;animation:wv 1.5s ease-in-out infinite alternate}@keyframes wv{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}'
+    '.pt{animation:pt 1.3s ease-in-out infinite alternate}@keyframes pt{from{transform:none}to{transform:translate(10px,-4px)}}.dn{animation:dn 1.1s ease-in-out infinite alternate}@keyframes dn{to{transform:translateY(12px)}}'
+    '.bb{transform-box:fill-box;transform-origin:center;animation:bb 5s ease-in-out infinite}@keyframes bb{0%,100%{transform:none}50%{transform:translateY(-6px)}}')
+def bubble(x, y, lines, tail, size=30, st='B'):
+    """tail: the point the bubble speaks from."""
+    w = max(width(l, st, size) for l in lines) + 48; h = len(lines) * size * 1.25 + 30; cx, cy = x + w / 2, y + h / 2; tx, ty = tail
+    if tx < x or tx > x + w: ex = x if tx < x else x + w; a, b2 = (ex, cy - 14), (ex, cy + 14)
+    else: ey = y if ty < y else y + h; k = min(max(tx, x + 44), x + w - 44); a, b2 = (k - 15, ey), (k + 15, ey)
+    shape = f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h:.0f}" rx="24"/><path d="M{a[0]:.0f} {a[1]:.0f}L{tx} {ty}L{b2[0]:.0f} {b2[1]:.0f}Z"/>'
+    o = f'<g class="bb"><g fill="{INK}" stroke="{INK}" stroke-width="8" stroke-linejoin="round">{shape}</g><g fill="#fff">{shape}</g>'
+    return o + ''.join(text(l, x + 24, y + 15 + size * (1.25 * i + .95), size, st, INK) for i, l in enumerate(lines)) + '</g>'
+def tone(W, H, colour, cx, cy, reach):
+    """Manga screentone: dots that shrink away from a point."""
+    return dots([(x + (9 if (y // 18) % 2 else 0), y, d) for y in range(0, H + 18, 18) for x in range(0, W + 18, 18) for d in [13 * (1 - math.hypot(x - cx, y - cy) / reach)] if d > 1.5], colour)
+def panel(name, W, H, bg, alt, body, css=''):
+    save(name, W, H, alt, f'<clipPath id="pc"><rect width="{W}" height="{H}" rx="14"/></clipPath><g clip-path="url(#pc)"><rect width="{W}" height="{H}" fill="{bg}"/>{body}</g>', STORY + css)
+def label(n, s): 
+    w = width(s, 'D', 34) + 88
+    return f'<path d="M0 0H{w+22:.0f}L{w:.0f} 62H0Z" fill="{INK}"/><circle cx="36" cy="31" r="19" fill="{RED}"/>' + text(n, 36 - width(n, 'B', 26) / 2, 40, 26, 'B') + text(s, 68, 43, 34, 'D')
+
+def story():
+    # opening
+    steps = ['Listen', 'Plan', 'Build', 'Speed up', 'Ship']; b = tone(900, 470, '#bdbdc2', 900, 470, 760)
+    b += ch.shiv(640, 206, .8, 'smile', 'talk', arms=[WAVE]) + bubble(36, 60, ["Hi, I'm Shiv.", 'This is how I work.'], (510, 180), 34, 'D')
+    b += f'<path d="M70 344H430" stroke="{INK}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 14"/>'
+    for i, s in enumerate(steps):
+        x = 62 + i * 92; b += f'<circle cx="{x}" cy="344" r="21" fill="{INK}"/><circle class="st" style="animation-delay:{i-5}s" cx="{x}" cy="344" r="21" fill="{RED}"/>' + text(str(i + 1), x - width(str(i + 1), 'B', 24) / 2, 352, 24, 'B') + text(s, x - width(s, 'B', 21) / 2, 396, 21, 'B', INK)
+    panel('story-0.svg', 900, 470, GREY, "Anime-style Shiv waves: Hi, I'm Shiv. This is how I work. Listen, plan, build, speed up, ship.", b, '.st{animation:st 5s linear infinite backwards}@keyframes st{0%,18%{opacity:1}22%,100%{opacity:0}}')
+    # 1 listen
+    b = tone(600, 520, '#bdbdc2', 0, 520, 620)
+    for i in range(7):
+        y = 474 - i * 27; x = 392 + (i * 37 % 23) - 10
+        b += f'<g class="sh" style="animation-delay:{i*.18:.2f}s"><rect x="{x}" y="{y}" width="164" height="24" rx="3" fill="#fff" stroke="{INK}" stroke-width="3"/>' + dots([(x + 18 + j * 22, y + 12, 7) for j in range(7)], RED if i % 4 == 2 else '#a9a9ae') + '</g>'
+    b += ch.shiv(178, 290, .84, 'think', 'smile', look=(4, 0)) + bubble(322, 28, ['We do all of', 'this by hand.'], (590, 142), 29, 'T') + bubble(330, 168, ['Show me how.'], (282, 262), 29) + label('1', 'Listen')
+    panel('story-1.svg', 600, 520, GREY, 'Panel 1, Listen. The research team says: we do all of this by hand. Shiv answers: show me how.', b, '.sh{animation:sh 3s ease-in-out infinite}@keyframes sh{0%,20%,100%{transform:none}10%{transform:translate(4px,-5px)}}')
+    # 2 plan
+    b = tone(600, 520, '#c9354b', 600, 0, 680) + f'<rect x="318" y="86" width="256" height="330" rx="10" fill="#fff" stroke="{INK}" stroke-width="6"/><path d="M360 416L340 520M532 416L552 520" stroke="{INK}" stroke-width="8"/>'
+    for i, t in enumerate(['Sizing rules', 'Market data', 'Clear answer']):
+        y = 112 + i * 102; c = RED if i == 2 else INK
+        b += f'<g class="wb" style="animation-delay:{i*.8}s"><rect x="346" y="{y}" width="200" height="64" rx="12" fill="{c}"/>' + text(t, 446 - width(t, 'B', 27) / 2, y + 41, 27, 'B') + (dots([(446, y + 72 + j * 11, 6) for j in range(3)], INK) if i < 2 else '') + '</g>'
+    b += ch.shiv(158, 280, .84, 'smile', 'talk', look=(4, -1), arms=[([(142, 232), (196, 300), (196, 186)], 'point', 38, 'pt')]) + label('2', 'Plan')
+    panel('story-2.svg', 600, 520, RED, 'Panel 2, Plan. Shiv points at a whiteboard: sizing rules, market data, clear answer.', b, '.wb{animation:wb 6s ease-out infinite backwards}@keyframes wb{0%{opacity:0;transform:translateY(16px)}8%,94%{opacity:1;transform:none}100%{opacity:0}}')
+    # 3 build
+    b = ''
+    for r in range(13):
+        random.seed(r); x = 20
+        while x < 600:
+            w = random.choice([26, 48, 70, 96]); b += f'<path class="cd" style="animation-delay:{-r*.7:.1f}s" d="M{x} {72+r*36}h{w}" stroke="{random.choice(["#45424c","#45424c","#5b5764","#7d2434"])}" stroke-width="9" stroke-linecap="round"/>'; x += w + 24
+    b += ch.shiv(300, 236, .84, 'focus', 'flat', look=(0, 4)) + f'<path d="M150 520L168 366Q170 354 182 354H418Q430 354 432 366L450 520Z" fill="{GREY}" stroke="{INK}" stroke-width="5"/>' + dots([(300 + 22 * math.cos(a), 436 + 22 * math.sin(a), 11) for a in np.linspace(0, 2 * math.pi, 9)[:-1]] + [(300, 436, 13)], RED)
+    for i, (t, x, y) in enumerate([('React', 28, 120), ('Node.js', 446, 120), ('Python', 22, 286), ('MongoDB', 436, 286)]):
+        w = width(t, 'B', 28) + 36; x = min(x, 584 - w); b += f'<g class="tl" style="animation-delay:{i*.5}s"><rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="54" rx="27" fill="{RED}"/>' + text(t, x + 18, y + 37, 28, 'B') + '</g>'
+    panel('story-3.svg', 600, 520, INK, 'Panel 3, Build. Shiv codes at a laptop with React, Node.js, Python and MongoDB.', b + label('3', 'Build'), '.cd{animation:cd 5s ease-in-out infinite alternate}@keyframes cd{to{transform:translateX(-46px)}}.tl{animation:tl 6s cubic-bezier(.16,1,.3,1) infinite backwards}@keyframes tl{0%{opacity:0;transform:translateY(60px)}12%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}')
+    # 4 speed up
+    random.seed(9); b = ''
+    for i in range(46):
+        a = 2 * math.pi * (i + random.random() * .6) / 46; r = random.uniform(205, 270); q = random.uniform(.012, .03)
+        b += f'<path d="M{190+r*math.cos(a):.0f} {270+r*math.sin(a):.0f}L{190+800*math.cos(a-q):.0f} {270+800*math.sin(a-q):.0f}L{190+800*math.cos(a+q):.0f} {270+800*math.sin(a+q):.0f}Z" fill="#fff" opacity=".9"/>'
+    b = f'<g class="sp">{b}</g>' + ch.shiv(180, 290, .84, 'focus', 'smile', look=(4, 0))
+    b += f'<rect x="352" y="196" width="226" height="230" rx="16" fill="{INK}"/>' + text('70%', 372, 278, 74, 'D') + text('less time', 374, 318, 32, 'B') + '<rect x="374" y="346" width="182" height="20" rx="10" fill="#45424c"/><rect class="br" x="374" y="346" width="55" height="20" rx="10" fill="#ec5268"/>' + text('gevent, Redis', 374, 404, 25, 'T')
+    panel('story-4.svg', 600, 520, RED, 'Panel 4, Speed up. Processing time drops by 70 percent with gevent and Redis.', b + label('4', 'Speed up'), '.sp{transform-origin:190px 270px;animation:sp .5s steps(2) infinite}@keyframes sp{50%{transform:rotate(3deg)}}.br{transform-origin:374px 0;animation:br 4s cubic-bezier(.65,0,.35,1) infinite}@keyframes br{0%,15%{transform:scaleX(3.31)}50%,100%{transform:none}}')
+    # 5 ship
+    L = Loop(9.); b = tone(900, 470, '#bdbdc2', 0, 0, 760)
+    b += f'<rect x="44" y="92" width="404" height="344" rx="22" fill="#fff" stroke="{INK}" stroke-width="5"/>' + f'<path d="M46 150V114a20 20 0 0 1 20-20H426a20 20 0 0 1 20 20V150Z" fill="{RED}"/>' + text('Ask about a market', 70, 132, 27, 'B')
+    b += f'<g class="{L.show(.5, 8.4)}"><rect x="136" y="174" width="290" height="58" rx="22" fill="{INK}"/>' + text('How big is this market?', 156, 211, 24) + '</g>'
+    b += f'<g class="{L.show(2, 8.4)}"><rect x="66" y="254" width="320" height="158" rx="22" fill="#e6e6e8"/>' + dots([(100 + i * 32, 388 - j * 19, 14) for i, h in enumerate([1, 2, 2, 3, 4, 5, 6]) for j in range(h)], RED, 'class="gr"') + '</g>'
+    b += ch.shiv(656, 284, .78, 'happy', 'grin', arms=[([(150, 228), (262, 262), (246, 176)], 'thumb', 8, 'dn')]) + bubble(486, 24, ['Now anyone can just ask.'], (640, 104), 28) + label('5', 'Ship')
+    panel('story-5.svg', 900, 470, GREY, 'Panel 5, Ship. A user asks how big a market is and the chat widget answers. Shiv: now anyone can just ask.', b, L.css)
+    # guides between sections
+    for n, a, c, m, k, flip in [('experience', "First, where I've been.", 'Four internships, then full time.', 'smile', 'talk', 0), ('growthiq', "Now, what I'm building.", 'Ask a market question and watch.', 'happy', 'grin', 1),
+                                ('skills', 'No skill bars here.', 'Each line leads to real work.', 'think', 'smile', 0), ('projects', 'Want to see code?', 'Pick any card below.', 'smile', 'grin', 1), ('contact', "That's my story.", 'What are you building?', 'happy', 'talk', 0)]:
+        W, H = 900, 330; hand = WAVE if n == 'contact' else ([(150, 226), (252, 110), (262, 184)], 'point', 180, 'dn')
+        w = max(width(a, 'D', 34), width(c, 'T', 28)) + 60; bx = 330 if not flip else 570 - w
+        g = ch.shiv(0, 0, .62, m, k, look=(4 if not flip else 4, 0), arms=[hand])
+        g = f'<g transform="translate({140 if not flip else 760} 154)' + (' scale(-1 1)' if flip else '') + f'">{g}</g>'
+        t = f'<path d="M{(bx+4) if not flip else (bx+w-4):.0f} 96L{bx-52 if not flip else bx+w+52:.0f} 122L{(bx+4) if not flip else (bx+w-4):.0f} 130Z" fill="{RED}"/>'
+        g += f'<g class="bb">{t}<rect x="{bx:.0f}" y="46" width="{w:.0f}" height="128" rx="28" fill="{RED}"/>' + text(a, bx + 30, 100, 34, 'D') + text(c, bx + 30, 144, 28, 'T') + '</g>'
+        save(f'guide-{n}.svg', W, H, f'Shiv: {a} {c}', g, STORY)
+story()
 career(); artifacts(); skills(); work()
 hero(); system(); cards(); buttons()
