@@ -103,7 +103,7 @@ function start() {
   { // projector screen with real screenshots
     const mat = new T.MeshBasicMaterial({ color: '#17161a' }), load = new T.TextureLoader(), pics = ['fintrack', 'finsim', 'broll'].map(n => load.load(new URL(SHOTS[n], location.href).href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; }));
     const scr = new T.Group(); scr.position.set(.15, 1.85, 0); scr.add(part(box(2.75, 1.66, .12), C.ink)); const face = new T.Mesh(new T.PlaneGeometry(2.58, 1.47), mat); face.position.z = .065; scr.add(face); add('projects', scr, part(new T.CylinderGeometry(.08, .08, 1, 16), C.ink, .15, .55, -.02), part(new T.CylinderGeometry(.5, .55, .08, 32), C.ink, .15, .11, 0));
-    S.projects.tick = t => { const n = Math.floor(t / 2.6) % 3, f = calm ? 1 : Math.min(1, (t % 2.6) * 3.2); if (pics[n].image) { if (mat.map !== pics[n]) { mat.map = pics[n]; mat.color.set('#fff'); mat.needsUpdate = true; } } scr.scale.x = .06 + .94 * f; };
+    S.projects.tick = t => { const n = Math.floor(Math.max(0, t) / 2.6) % 3, f = calm ? 1 : Math.min(1, (t % 2.6) * 3.2); if (pics[n].image) { if (mat.map !== pics[n]) { mat.map = pics[n]; mat.color.set('#fff'); mat.needsUpdate = true; } } scr.scale.x = .06 + .94 * f; };
   }
   { // trophy, with two papers circling it
     const gold = '#e0a83a', cup = new T.Group(); cup.add(part(new T.LatheGeometry([[.001, 1], [.16, 1], [.1, 1.12], [.08, 1.3], [.3, 1.5], [.46, 1.85], [.5, 2.25], [.44, 2.25], [.38, 1.9], [.001, 1.6]].map(p => new T.Vector2(...p)), 36), toon(gold, { side: T.DoubleSide })));
@@ -222,7 +222,7 @@ function start() {
       say.style.transform = `translate(${bx}px,${by}px)`; say.style.setProperty('--tail', T.MathUtils.clamp(px - bx, 32, w - 32) + 'px');
     }
   }
-  function loop(n) { const dt = Math.min(.05, (n - prev) / 1000); prev = n; frame(dt); requestAnimationFrame(loop); }
+  function loop(n) { const dt = Math.max(0, Math.min(.05, (n - prev) / 1000)); /* the first frame can be stamped before prev */ prev = n; frame(dt); requestAnimationFrame(loop); }
   const show = params.get('show'), first = (params.has('page') && secs[+params.get('page')]) || (show in INFO ? secs[secs.length - 1] : location.hash && $(location.hash)); if (first) first.scrollIntoView({ behavior: 'instant' });
   if (show in INFO) { frame(.01, false); choose(show); }
   const skip = +params.get('t'); if (skip) for (let i = 0; i < skip * 30; i++) frame(1 / 30, i > skip * 30 - 2);   // ?show=chat&t=4 jumps ahead, used for previews
