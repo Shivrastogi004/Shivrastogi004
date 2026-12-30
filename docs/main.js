@@ -19,7 +19,7 @@ const RED = '#b0162f', GREY = '#d3d3d5', PALE = '#f1f1f2';
 const PAGES = [['top', RED], ['career', GREY], ['reports', RED], ['chat', GREY], ['agents', PALE], ['speed', RED], ['drone', GREY], ['hoop', RED], ['projects', GREY], ['research', RED], ['ask', PALE], ['play', GREY], ['end', RED]];
 const secs = PAGES.map(([id]) => document.getElementById(id)), rail = $('.rail'), next = $('.next');
 secs.forEach((el, i) => { const a = document.createElement('a'); a.href = '#' + el.id; a.setAttribute('aria-label', el.querySelector('h1,h2').innerText.replace(/\s+/g, ' ')); rail.append(a); });
-const go = el => el.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
+let slow = false; const go = el => el.scrollIntoView({ behavior: calm || slow ? 'instant' : 'smooth' });
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go($(a.getAttribute('href'))); } });
 const pageNow = () => { let b = 0, d = 1e9; secs.forEach((el, i) => { const k = Math.abs(el.getBoundingClientRect().top); if (k < d) { d = k; b = i; } }); return b; };
 function mark(i) {   // everything on the page that follows the current chapter
@@ -295,7 +295,13 @@ function start() {
       say.style.transform = `translate(${bx}px,${by}px)`; say.style.setProperty('--tail', T.MathUtils.clamp(px - bx, 32, w - 32) + 'px');
     }
   }
-  function loop(n) { const dt = Math.max(0, Math.min(.05, (n - prev) / 1000)); /* the first frame can be stamped before prev */ prev = n; frame(dt); requestAnimationFrame(loop); }
+  // keep it smooth on weak laptops and projectors: drop sharpness first, then shadows
+  let sum = 0, cnt = 0, level = 0; const RATIO = [Math.min(devicePixelRatio, 2), 1.25, 1, .75];
+  function pace(ms) {
+    if (document.hidden || ms > 1500) return; sum += ms; if (++cnt < 24 && sum < 1200) return; const avg = sum / cnt; sum = cnt = 0; if (avg < 30 || level >= 4) return;
+    level = Math.min(4, level + (avg > 70 ? 3 : 1)); if (level < 4) { renderer.setPixelRatio(Math.min(RATIO[0], RATIO[level])); size(); } else sun.castShadow = false; slow ||= avg > 70; document.documentElement.dataset.quality = level;
+  }
+  function loop(n) { pace(n - prev); const dt = Math.max(0, Math.min(.05, (n - prev) / 1000)); /* the first frame can be stamped before prev */ prev = n; frame(dt); requestAnimationFrame(loop); }
   const show = params.get('show'), first = (params.has('page') && secs[+params.get('page')]) || (show in INFO ? $('#play') : location.hash && $(location.hash)); if (first) first.scrollIntoView({ behavior: 'instant' });
   if (show in INFO) { frame(.01, false); choose(show); }
   const skip = +params.get('t'); if (skip) for (let i = 0; i < skip * 30; i++) frame(1 / 30, i > skip * 30 - 2);   // ?show=chat&t=4 jumps ahead, used for previews
