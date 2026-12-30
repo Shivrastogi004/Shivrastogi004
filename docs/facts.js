@@ -1,0 +1,61 @@
+// Everything the "Ask me anything" chapter knows, and the search that finds it. Runs in the browser, no server and no model.
+export const FACTS = [
+  ['Who I am', 'who about yourself introduce introduction name shiv yourself rastogi', "I'm Shiv Rastogi, a full-stack AI engineer in Bangalore. I build the chat window, the backend and the AI agents behind it.", 'top'],
+  ['Current job', 'job work company role current marketsandmarkets employer position now', "I'm a full-stack AI engineer at MarketsandMarkets. I joined as an intern in September 2025 and went full time in July 2026.", 'career'],
+  ['Why hire me', 'hire why you strength best recruit candidate reason value different special', "I take an AI feature all the way: the interface, the backend, the retrieval, the agent and the speed. My market-sizing engine replaced manual work, and I then cut its processing time by 70%.", 'speed'],
+  ['GrowthIQ', 'growthiq product platform building startup market research intelligence', 'GrowthIQ is an AI market research platform. I helped build it from the ground up across React, Node.js, Python and MongoDB.', 'chat'],
+  ['Chat widget', 'chat widget chatbot streaming websocket frontend interface answer live', 'I built the GrowthIQ chat widget and the backend behind it. Answers stream back live over WebSockets.', 'chat'],
+  ['RAG', 'rag retrieval augmented generation reports published search documents vector embeddings knowledge', "I build RAG over research reports MarketsandMarkets has already published. The system finds the right passages first, then the model answers from them.", 'reports'],
+  ['Market sizing agent', 'market sizing agent tool calling rules engine estimate', "I built an agent that sizes markets. It uses RAG and tool calling to apply the research team's rules to published market data.", 'speed'],
+  ['70% faster', 'fast speed performance optimise optimize latency gevent redis cache concurrency hardest problem challenge 70 percent', 'Market sizing was my best performance win. I ran the work concurrently with gevent and used Redis as an in-memory cache, which cut processing time by 70%.', 'speed'],
+  ['Micro-artifact agents', 'micro artifact agents agentic workflow schedule scheduled automation notify alert', 'You schedule a research task once. My agents run it, produce small finished pieces of research in minutes, and notify you when the market changes.', 'agents'],
+  ['Langfuse', 'langfuse observability tracing debug debugging benchmark monitoring evaluate evaluation llmops', 'I use Langfuse to trace LLM calls, debug them and benchmark the results.', 'speed'],
+  ['Checking AI answers', 'accuracy hallucination trust validate quality evaluate evaluation reliable correct wrong', 'I validate market-sizing results with the research team, because they know when a number looks wrong.', 'agents'],
+  ['Connectors', 'sharepoint onedrive connector integration enterprise celery background', 'I connected GrowthIQ to SharePoint and OneDrive, with Celery handling the background jobs.', 'agents'],
+  ['Excel to PowerPoint', 'excel powerpoint slides report intern automation generator transcript', 'As an intern I built a generator that turns Excel transcript data into finished PowerPoint decks, so nobody had to do it by hand.', 'career'],
+  ['Sign-up flow', 'website landing page onboarding signup next express acquisition', "I launched GrowthIQ's website, landing page and free-credit sign-up with Next.js, TypeScript and Express.", 'career'],
+  ['AI skills', 'skills ai llm langchain qdrant prompt engineering stack tools genai generative', 'My AI toolkit: RAG, LLM agents, tool calling, LangChain, Langfuse, Qdrant, embeddings and prompt engineering.', 'reports'],
+  ['Backend skills', 'backend python node fastapi django mongodb database api sql skills stack', 'On the backend I use Python, FastAPI, Django, Node.js, WebSockets, Celery, gevent, MongoDB, Redis and SQL.', 'chat'],
+  ['Frontend skills', 'frontend react next typescript javascript ui three 3d skills stack', 'On the frontend I use React, Next.js and TypeScript. This 3D page is Three.js.', 'chat'],
+  ['Languages', 'languages programming language coding code python javascript sql', 'I write Python, JavaScript, TypeScript, SQL and C++.', 'chat'],
+  ['Projects', 'projects project portfolio side built made', 'My own projects include FinTrack, FinSim, B-Roll Scout, EcoSight and Retina-Vista. You can open them in the Projects chapter.', 'projects'],
+  ['Machine learning skills', 'machine learning deep computer vision pytorch tensorflow opencv yolo mediapipe skills', 'For machine learning I use TensorFlow, PyTorch, OpenCV, YOLO and MediaPipe.', 'drone'],
+  ['CSIR-CSIO', 'csir csio drone uav object detection research internship government lab', 'At CSIR-CSIO I spent 16 months researching deep learning that detects objects in drone images and video.', 'drone'],
+  ['Samsung PRISM', 'samsung prism depth estimation video mobile internship certificate excellence', 'At Samsung PRISM I built video depth estimation for phones, with 30% less compute and 25% better accuracy. It earned a Certificate of Excellence.', 'drone'],
+  ['Intel', 'intel tutor student learning internship education', 'At Intel I built an AI tutor that adapts to each student.', 'career'],
+  ['Internships', 'internship internships intern experience years how many history background', 'I did four internships: Samsung PRISM, CSIR-CSIO, Intel and MarketsandMarkets. Then MarketsandMarkets took me on full time.', 'career'],
+  ['Basketball AI', 'basketball shot sport analysis realtime patent team', 'Our team built a system that classifies basketball shots in real time with 92% accuracy. We filed a patent application for it.', 'hoop'],
+  ['Patent', 'patent invention application filed ip', 'I have one patent application, number 202541067543 A, for real-time basketball shot analysis.', 'research'],
+  ['Papers', 'paper papers publication research ieee springer published brain tumour tumor', 'I have two papers: brain tumour classification at IEEE ICBMESH, and defect detection on painted surfaces at Springer ICCIDS.', 'research'],
+  ['Hackathons', 'hackathon win won prize award competition mozohack techxelerate ossome', "I've placed in three hackathons: 1st at Mozohack, and 3rd at both Techxelerate and Ossome Hacks.", 'research'],
+  ['Education', 'education college university degree srm cgpa grade study btech', 'I graduated from SRM University, Chennai in 2026 with a B.Tech in Computer Science and a 9.88 CGPA.', 'research'],
+  ['FinTrack', 'fintrack finance money budget student app project firebase', 'FinTrack is my AI personal finance app for students. It reads transactions from documents and suggests how to save.', 'projects'],
+  ['FinSim', 'finsim stock trading simulator paper money project', 'FinSim lets you practise trading with paper money and explains the AI signals behind each idea.', 'projects'],
+  ['B-Roll Scout', 'broll scout video shot film creator gemini project', 'B-Roll Scout helps video creators describe a shot, picture it and find where to film it.', 'projects'],
+  ['Retina-Vista', 'retina vista eye diabetic retinopathy medical health project', 'Retina-Vista grades diabetic retinopathy from retinal photos. Our best model reached 72% accuracy.', 'projects'],
+  ['Kathanam', 'kathanam sign language deaf mute communication accessibility project', 'Kathanam translates between sign language and text, to help deaf and hearing people talk to each other.', 'projects'],
+  ['Location', 'where live location city based bangalore bengaluru india from', "I'm based in Bangalore, India.", 'top'],
+  ['Contact', 'contact email reach talk connect linkedin message call interview', 'Email me at rastogishiv004@gmail.com, or message me on LinkedIn.', 'end'],
+];
+const STOP = new Set('a an the is are was were be been do does did you your yours i me my we our of to in on at for and or with have has had it its that this what which how can could would tell show give about any some from by as so if build built many good use used know like there please which who he she his him her'.split(' '));
+const SAME = { fastest: 'fast', faster: 'fast', quick: 'fast', quicker: 'fast', slow: 'performance', bots: 'agent', bot: 'agent', chatbots: 'chatbot', school: 'college', graduate: 'degree', gpa: 'cgpa', marks: 'cgpa', prizes: 'prize', awards: 'award', achievement: 'award', achievements: 'award', phone: 'contact', mail: 'email', trace: 'tracing', observe: 'observability', difficult: 'hardest', tough: 'hardest', toughest: 'hardest', technologies: 'stack', technology: 'stack', tech: 'stack', trading: 'stock', cv: 'vision', genai: 'generative', employ: 'hire', hiring: 'hire' };
+const stem = w => { w = SAME[w] || w; return w.length > 4 ? w.replace(/(ings?|ers?|ed|es|s)$/, '') : w; };
+const words = s => s.toLowerCase().replace(/[^a-z0-9% ]+/g, ' ').split(' ').filter(w => w && !STOP.has(w)).map(stem);
+const docs = FACTS.map(([t, tags, text]) => { const m = {}; words(t).forEach(w => m[w] = (m[w] || 0) + 5); words(tags).forEach(w => m[w] = (m[w] || 0) + 2); words(text).forEach(w => m[w] = (m[w] || 0) + 1); return m; });
+const df = {}; docs.forEach(d => { for (const w in d) df[w] = (df[w] || 0) + 1; }); const idf = w => Math.log(1 + FACTS.length / (df[w] || 1e9));
+const norm = docs.map(d => Math.hypot(...Object.entries(d).map(([w, n]) => (1 + Math.log(n)) * idf(w))));
+const soft = w => /^(experience|skill|work|year|research|project)$/.test(w) ? .45 : 1;   // common in questions, weak as clues
+/** TF-IDF cosine search. Returns the best facts with their scores, or nothing if no fact is a real match. */
+export function search(q) {
+  q = q.replace(/\bwho (are|is|r)\b/i, 'yourself ');
+  const ws = [...new Set(words(q))], qn = Math.hypot(...ws.map(w => df[w] ? idf(w) * soft(w) : 1.4)) || 1;
+  return docs.map((d, i) => ({ i, score: ws.reduce((s, w) => s + (d[w] ? (1 + Math.log(d[w])) * idf(w) * idf(w) * soft(w) : 0), 0) / (norm[i] * qn) })).filter(r => r.score > .16).sort((a, b) => b.score - a.score).slice(0, 4);
+}
+export const MORE = {
+  reports: ['RAG over published reports', ['The problem', 'MarketsandMarkets has years of published research. Finding the right passage by hand takes time.'], ['What I built', 'Retrieval over those reports, so the AI looks up the relevant passages first and answers from them.'], ['Built with', 'Python, LLMs, embeddings, vector search and LangChain'], ['What it feeds', 'GrowthIQ answers and the market-sizing agent']],
+  chat: ['GrowthIQ chat', ['The problem', 'People want an answer to a market question, not a pile of documents.'], ['What I built', 'The chat widget and the backend behind it. Answers stream back word by word.'], ['Built with', 'React, Node.js, Python, WebSockets and MongoDB'], ['Also mine', "GrowthIQ's website, landing page and free-credit sign-up"]],
+  agents: ['Micro-artifact agents', ['The problem', 'Markets change, and nobody can re-check every one of them by hand.'], ['What I built', 'Agents that run on a schedule, produce small finished pieces of research, and notify the user when something changes.'], ['Built with', 'LLM agents, tool calling, Celery, and SharePoint and OneDrive connectors'], ['Result', 'Research outputs in minutes']],
+  speed: ['Market-sizing engine', ['The problem', 'The research team sized markets by hand, following detailed rules.'], ['What I built', 'An agent that applies those rules to published market data, using RAG and tool calling.'], ['How I made it fast', 'gevent runs the work concurrently, and Redis caches it in memory.'], ['Result', '70% less processing time, with results validated by the research team']],
+  drone: ['Computer vision research', ['CSIR-CSIO, 16 months', 'Deep learning that finds objects in drone images and video, in Python and C.'], ['Samsung PRISM', 'Depth estimation from phone video with EfficientNetB0 and ConvLSTM: 30% less compute and 25% better accuracy.'], ['Recognition', 'Samsung PRISM Certificate of Excellence']],
+  hoop: ['Basketball shot analysis', ['The idea', 'Give players instant feedback on each shot, from video alone.'], ['What we built', 'Real-time shot detection and classification, as a team.'], ['Result', '92% classification accuracy and 35% faster detection'], ['Patent application', '202541067543 A, July 2025']],
+};

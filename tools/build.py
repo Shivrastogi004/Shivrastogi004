@@ -354,3 +354,17 @@ def rag():
 rag()
 career(); artifacts(); skills(); work()
 hero(); system(); cards(); buttons()
+
+# ---------- the same portrait as raw dots, for the 3D story: x, y, size, tone as int16
+def portrait_bin():
+    P = 4.4; im = cv2.imread(f'{SRC}/portrait.jpg'); m = cv2.imread(f'{SRC}/mask.png', 0)
+    g = cv2.createCLAHE(1.6, (6, 6)).apply(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)); g = cv2.addWeighted(g, 1.5, cv2.GaussianBlur(g, (0, 0), 3), -.5, 0); g = cv2.GaussianBlur(g, (0, 0), 1.3) / 255.
+    out = []
+    for r in range(int(545 / P)):
+        for c in range(int(450 / P) + 1):
+            x = c * P + (P / 2 if r % 2 else 0); y = 48 + r * P
+            if x >= 450 or y >= 588 or m[int(y), int(x)] == 0: continue
+            v = g[int(y), int(x)]; s = min(P * 1.12, P * (.25 + (v - .4) * 1.75)) if v > .4 else min(P * 1.3, P * (.35 + (.4 - v) * 3.6))
+            out += [int((x - 225) * 10), int((590 - y) * 10), int(s * 100), 1 if v > .4 else 0]
+    np.array(out, dtype='<i2').tofile(os.path.join(OUT, '..', 'docs', 'shots', 'me.bin')); print('me.bin', len(out) // 4, 'dots')
+portrait_bin()

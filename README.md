@@ -10,9 +10,9 @@ I build AI products end to end: the chat window people type into, the backend th
 
 ## Walk through my story in 3D
 
-Scroll and I walk you through it, one full-screen chapter at a time. At the end, point at anything and I'll show you. **[Start the story](https://shivrastogi.vercel.app/)**
+Watch thousands of dots become my face, race my 70% speedup, take a shot at the hoop, and **ask me anything**: a search engine built into the page finds the answer in my career and I tell you. **[Start the story](https://shivrastogi.vercel.app/)**
 
-<a href="https://shivrastogi.vercel.app/"><img src="assets/play-3d.webp" width="100%" alt="Preview of the 3D story: Shiv waves, walks through his internships month by month, then shows RAG, the GrowthIQ chat, AI agents, a 70% speedup, a drone and a basketball shot. Click to open."></a>
+<a href="https://shivrastogi.vercel.app/"><img src="assets/play-3d.webp" width="100%" alt="Preview of the 3D story: a portrait made of dots turns into a 3D Shiv, who searches reports, races a stopwatch, answers the question Why should we hire you, and ends beside his real face. Click to open."></a>
 
 ## How I work
 
