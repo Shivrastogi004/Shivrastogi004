@@ -8,13 +8,47 @@
 
 I build AI products end to end: the chat window people type into, the backend that streams the answer, and the agents that do the work in between. Before that I did computer vision research, which led to two published papers and a patent application.
 
+## Experience, month by month
+
+<img src="assets/career.svg" width="100%" alt="Timeline, one dot per month. Samsung PRISM, August 2024 to January 2025. CSIR-CSIO, February 2025 to June 2026. Intel, February to April 2025. MarketsandMarkets internship, September 2025 to June 2026. MarketsandMarkets full time, July 2026 to now.">
+
+### What came out of it
+
+<p>
+<img src="assets/work-sizing.svg" width="400" alt="70% less time: market sizing, now with gevent and Redis">
+<img src="assets/work-slides.svg" width="400" alt="Excel to slides: client report decks, built automatically">
+<img src="assets/work-drone.svg" width="400" alt="Drone vision: object detection research at CSIR-CSIO">
+<img src="assets/work-depth.svg" width="400" alt="Depth from video: Samsung PRISM, 30% less compute">
+</p>
+
+<details>
+<summary><b>See every role in detail</b></summary>
+<br>
+
+| When | Where | What |
+|:--|:--|:--|
+| Jul 2026 to now | **MarketsandMarkets**, full-stack AI engineer | GrowthIQ: chat widget, backend, sizing agent, micro-artifact agents, connectors |
+| Sep 2025 to Jun 2026 | **MarketsandMarkets**, technology intern | Excel-to-PowerPoint generator and the GrowthIQ sign-up flow |
+| Feb 2025 to Jun 2026 | **CSIR-CSIO**, project intern | Deep learning for object detection in drone imagery and video |
+| Feb to Apr 2025 | **Intel**, AI research intern | An AI tutor that adapts to each student |
+| Aug 2024 to Jan 2025 | **Samsung PRISM**, computer vision intern | Video depth estimation for mobile: 30% less compute, 25% better accuracy, Certificate of Excellence |
+| 2022 to 2026 | **SRM University, Chennai** | B.Tech in Computer Science, CGPA 9.88/10 |
+
+</details>
+
 ## GrowthIQ at MarketsandMarkets
 
 [GrowthIQ](https://www.marketsandmarkets.com/GrowthIQ/index_static.asp) is an AI-powered market research platform. I joined as an intern in September 2025 and became a full-time engineer in July 2026.
 
 <img src="assets/growthiq.svg" width="100%" alt="Animated walk-through. A question typed in the chat widget passes through the backend API, AI agent, sizing engine and data layer, then the answer streams back.">
 
-<sub>Simplified illustration. The code is private to the company, so there is no public repository.</sub>
+### Micro-artifact agents
+
+A user schedules a research task once. An agent runs it, turns out small, finished pieces of research in minutes, and notifies the user when something relevant changes in the market.
+
+<img src="assets/micro-artifacts.svg" width="100%" alt="Animated walk-through. A schedule starts an agent, the agent does the research, micro-artifacts are ready in minutes, and the user is notified when the market changes.">
+
+<sub>Both animations are simplified illustrations. The code is private to the company, so there is no public repository.</sub>
 
 ### Ask me about it
 
@@ -26,7 +60,7 @@ Pick a question to open the answer.
 
 - **Chat widget and backend.** Users ask a research question and the answer streams back live over WebSockets. Built with React, Node.js, Python and MongoDB.
 - **Market-sizing agent.** Uses RAG and tool calling to apply the company's sizing rules to its published market data.
-- **Scheduled research agents.** Produce research outputs in minutes and notify users when a market changes.
+- **Micro-artifact agents.** Run on a schedule, produce research outputs in minutes and notify users when a market changes.
 - **Enterprise connectors.** Bring in documents from SharePoint and OneDrive, with Celery handling background jobs.
 - **Sign-up flow.** The website, landing page and free-credit onboarding, in Next.js, TypeScript and Express.js.
 
@@ -48,8 +82,14 @@ A generator that turns client transcript data in Excel into formatted PowerPoint
 
 </details>
 
+## Skills, and where I used them
+
+The map lights up one place at a time and shows the skills behind it.
+
+<img src="assets/skills.svg" width="100%" alt="Skill map. GrowthIQ: RAG, agents, generative AI, Python, FastAPI, Node.js, WebSockets, Celery, gevent, MongoDB, Redis, React, Next.js, TypeScript. AI web apps: generative AI, React, Next.js, TypeScript, Firebase. AI tutor: generative AI, Python, FastAPI, TensorFlow. Vision projects: Python, TensorFlow, OpenCV, MediaPipe.">
+
 <details>
-<summary><b>What do you work with?</b></summary>
+<summary><b>See the full list</b></summary>
 <br>
 
 | | |
@@ -59,19 +99,6 @@ A generator that turns client transcript data in Excel into formatted PowerPoint
 | **Data** | MongoDB, Redis, SQL, Firebase |
 | **Frontend** | React, Next.js, TypeScript |
 | **Vision and ML** | PyTorch, TensorFlow, OpenCV, YOLO, MediaPipe |
-
-</details>
-
-<details>
-<summary><b>What did you do before this?</b></summary>
-<br>
-
-| When | Where | What |
-|:--|:--|:--|
-| Feb 2025 to Jun 2026 | **CSIR-CSIO**, project intern | Deep learning for object detection in drone imagery and video |
-| Feb to Apr 2025 | **Intel**, AI research intern | An AI tutor that adapts to each student |
-| Aug 2024 to Jan 2025 | **Samsung PRISM**, computer vision intern | Video depth estimation for mobile: 30% less compute, 25% better accuracy, Certificate of Excellence |
-| 2022 to 2026 | **SRM University, Chennai** | B.Tech in Computer Science, CGPA 9.88/10 |
 
 </details>
 
