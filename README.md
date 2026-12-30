@@ -8,6 +8,12 @@
 
 I build AI products end to end: the chat window people type into, the backend that streams the answer, and the agents that do the work in between. Before that I did computer vision research, which led to two published papers and a patent application.
 
+## Meet me in 3D
+
+Point at anything and I walk over, show you, and tell you about it. **[Open the 3D page](https://shivrastogi004.github.io/Shivrastogi004/)**
+
+<a href="https://shivrastogi004.github.io/Shivrastogi004/"><img src="assets/play-3d.webp" width="100%" alt="Preview of the interactive 3D page: a 3D Shiv walks to a stack of reports, a chat screen and a basketball hoop, and explains each one. Click to open."></a>
+
 ## How I work
 
 How market sizing went from manual work to a question you can type, in five panels.
@@ -78,6 +84,7 @@ Pick a question to open the answer.
 <br>
 
 - **Chat widget and backend.** Users ask a research question and the answer streams back live over WebSockets. Built with React, Node.js, Python and MongoDB.
+- **RAG over published reports.** Turns the company's existing research into something the AI can search and answer from.
 - **Market-sizing agent.** Uses RAG and tool calling to apply the company's sizing rules to its published market data.
 - **Micro-artifact agents.** Run on a schedule, produce research outputs in minutes and notify users when a market changes.
 - **Enterprise connectors.** Bring in documents from SharePoint and OneDrive, with Celery handling background jobs.
@@ -100,6 +107,24 @@ Market sizing. The research team used to do it by hand. I turned their rules int
 A generator that turns client transcript data in Excel into formatted PowerPoint decks. It removed a recurring manual step for the research team. I also launched GrowthIQ's sign-up flow.
 
 </details>
+
+## AI and LLM work
+
+At MarketsandMarkets I build RAG over the research reports the company has already published, so its analysts' work becomes something an AI can search and answer from.
+
+<img src="assets/rag.svg" width="100%" alt="Animated RAG pipeline. Published reports are split into chunks, searched by meaning, and used to write the answer.">
+
+| Skill | What I have done with it |
+|:--|:--|
+| **RAG** | Retrieval over published research reports, so answers come from them |
+| **LLM agents and tool calling** | A market-sizing agent that applies the research team's rules to published market data |
+| **Agentic workflows** | Scheduled agents that do the research, produce micro-artifacts and notify the user |
+| **Evaluating AI output** | Validating market-sizing results with the research team |
+| **LLM performance** | 70% less processing time, using gevent and Redis |
+| **LLM products** | A chat widget and backend that stream answers live over WebSockets |
+| **Generative AI apps** | Gemini and Genkit in FinTrack, FinSim and EcoSight |
+
+I also work with LangChain, Qdrant, embeddings and prompt engineering.
 
 ## Skills, and where I used them
 

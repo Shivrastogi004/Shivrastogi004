@@ -328,5 +328,29 @@ def story():
         g += f'<g class="bb">{t}<rect x="{bx:.0f}" y="46" width="{w:.0f}" height="128" rx="28" fill="{RED}"/>' + text(a, bx + 30, 100, 34, 'D') + text(c, bx + 30, 144, 28, 'T') + '</g>'
         save(f'guide-{n}.svg', W, H, f'Shiv: {a} {c}', g, STORY)
 story()
+
+# ---------- RAG over published reports
+def rag():
+    W, H = 900, 450; L = Loop(11.); random.seed(12); b = f'<rect width="{W}" height="{H}" rx="14" fill="{GREY}"/>'
+    for i in range(5):
+        x, y = 44 + i * 13, 74 + i * 15
+        b += f'<rect x="{x}" y="{y}" width="112" height="146" rx="8" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<path d="M98 134H208V166H98Z" fill="{RED}"/>' + ''.join(f'<path d="M112 {y}h{w}" stroke="#a9a9ae" stroke-width="7" stroke-linecap="round"/>' for y, w in [(190, 78), (208, 62), (226, 72), (244, 44)])
+    ch_ = [(284 + c * 34, 98 + r * 44) for r in range(4) for c in range(3)]
+    for i, (x, y) in enumerate(ch_): b += f'<rect class="ck" style="--x:{-120-(i%3)*30}px;animation-delay:{i*.07-11:.2f}s" x="{x}" y="{y}" width="26" height="32" rx="4" fill="{INK}"/>'
+    pts = []
+    while len(pts) < 64:
+        a, rr = random.uniform(0, 6.283), 104 * random.random() ** .5; p = (536 + rr * math.cos(a), 176 + rr * math.sin(a))
+        if all(math.dist(p, q) > 17 for q in pts): pts.append(p)
+    q = (560, 160); near = sorted(pts, key=lambda p: math.dist(p, q))[:6]
+    b += ''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="5.500" fill="#8d8c94"/>' for x, y in pts)
+    b += f'<g class="{L.show(3.2, 10)}"><circle class="rg" cx="{q[0]}" cy="{q[1]}" r="40" fill="none" stroke="{RED}" stroke-width="4"/>' + ''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="8.500" fill="{RED}"/>' for x, y in near) + '</g>'
+    b += f'<rect x="686" y="66" width="180" height="220" rx="20" fill="#fff" stroke="{INK}" stroke-width="4"/>'
+    for i, w in enumerate([128, 104, 122, 86]): b += f'<path class="{L.show(4.6+i*.55, 10)}" d="M712 {104+i*28}h{w}" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>'
+    b += f'<g class="{L.show(7.2, 10)}">' + ''.join(f'<rect x="{708+i*46}" y="224" width="36" height="42" rx="5" fill="{RED}"/><path d="M{716+i*46} 238h20M{716+i*46} 250h13" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' for i in range(3)) + '</g>'
+    b += dots([(x, 176, 6) for x in range(226, 274, 12)] + [(x, 176, 6) for x in range(392, 424, 12)] + [(x, 176, 6) for x in range(650, 682, 12)], INK)
+    for x, a, c in [(44, 'Reports', 'Already published'), (284, 'Chunks', 'Small pieces'), (464, 'Search', 'Closest meaning'), (686, 'Answer', 'From the reports')]: b += text(a, x, 354, 29, 'B', INK) + text(c, x, 388, 22, 'T', INK)
+    save('rag.svg', W, H, 'Animated RAG pipeline: published reports are split into chunks, searched by meaning, and used to answer', b, L.css + '.ck{animation:ck 11s cubic-bezier(.16,1,.3,1) infinite}@keyframes ck{0%{opacity:0;transform:translateX(var(--x))}14%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}.rg{transform-box:fill-box;transform-origin:center;animation:rg 1.6s ease-in-out infinite alternate}@keyframes rg{to{transform:scale(1.14)}}')
+rag()
 career(); artifacts(); skills(); work()
 hero(); system(); cards(); buttons()
