@@ -110,6 +110,16 @@ A generator that turns client transcript data in Excel into formatted PowerPoint
 
 ## AI and LLM work
 
+### PageProof: a RAG system that catches its own AI making things up
+
+<a href="https://shiv-pageproof.vercel.app"><img src="assets/pageproof.webp" width="100%" alt="PageProof. The AI claims the framework is mandatory, and the sentence is crossed out: the source says otherwise."></a>
+
+Ask it about AI risk and security. It shows the proof highlighted on the real page, and crosses out any sentence the source doesn't support. Built with hybrid search, four small open models and no API key. In testing, checking by word similarity caught 3 of 12 false claims; my proof step caught 11.
+
+**[Try it live](https://shiv-pageproof.vercel.app)** · **[Read the code](https://github.com/Shivrastogi004/pageproof)**
+
+### At MarketsandMarkets
+
 At MarketsandMarkets I build RAG over the research reports the company has already published, so its analysts' work becomes something an AI can search and answer from.
 
 <img src="assets/rag.svg" width="100%" alt="Animated RAG pipeline. Published reports are split into chunks, searched by meaning, and used to write the answer.">
