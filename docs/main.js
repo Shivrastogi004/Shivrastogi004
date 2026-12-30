@@ -12,39 +12,53 @@ const INFO = {
   drone: ['Teaching drones to see', 'Drone vision', 'At CSIR-CSIO I spent 16 months researching deep learning that finds objects in drone images and video.'],
   hoop: ['Reading every shot', 'Basketball AI', 'A team project that classifies basketball shots in real time with 92% accuracy. We filed a patent application for it.', REPO + 'Basketball_Shooting_analysis', 'See the code'],
 };
-if (touch) say.querySelector('p').textContent = "Tap anything around me and I'll go and show you.";
+const RED = '#b0162f', GREY = '#d3d3d5', PALE = '#f1f1f2';
+const PAGES = [['top', RED], ['career', GREY], ['reports', RED], ['chat', GREY], ['agents', PALE], ['speed', RED], ['drone', GREY], ['hoop', RED], ['play', GREY]];
+const secs = PAGES.map(([id]) => document.getElementById(id)), rail = $('.rail'), next = $('.next');
+secs.forEach((el, i) => { const a = document.createElement('a'); a.href = '#' + el.id; a.setAttribute('aria-label', el.querySelector('h1,h2').innerText.replace(/\s+/g, ' ')); rail.append(a); });
+const go = el => el.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go($(a.getAttribute('href'))); } });
+const pageNow = () => { let b = 0, d = 1e9; secs.forEach((el, i) => { const k = Math.abs(el.getBoundingClientRect().top); if (k < d) { d = k; b = i; } }); return b; };
+function mark(i) {   // everything on the page that follows the current chapter
+  document.body.dataset.at = PAGES[i][0]; document.body.classList.toggle('red', PAGES[i][1] === RED);
+  secs.forEach((el, j) => el.classList.toggle('in', j === i)); [...rail.children].forEach((a, j) => j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  if (i < PAGES.length - 1) { next.href = '#' + PAGES[i + 1][0]; next.firstChild.textContent = i ? i === PAGES.length - 2 ? 'Your turn' : 'Next' : 'Walk with me'; }
+}
+const greet = () => { say.innerHTML = `<h3>Your turn.</h3><p>${touch ? 'Tap' : 'Point at'} anything around me and I'll go and show you.</p>`; for (const c in chips) chips[c].setAttribute('aria-pressed', 'false'); };
 let choose = () => {};
-const nav = $('nav'), chips = {};
+const nav = $('#chips'), chips = {};
 for (const [k, v] of Object.entries(INFO)) { const b = chips[k] = document.createElement('button'); b.type = 'button'; b.textContent = v[1]; b.setAttribute('aria-pressed', 'false'); b.onclick = () => choose(k); nav.append(b); }
 function speak(k) {
-  const [h, , p, url, label] = INFO[k]; say.replaceChildren(Object.assign(document.createElement('h2'), { textContent: h }), Object.assign(document.createElement('p'), { textContent: p }));
+  const [h, , p, url, label] = INFO[k]; say.replaceChildren(Object.assign(document.createElement('h3'), { textContent: h }), Object.assign(document.createElement('p'), { textContent: p }));
   if (url) say.append(Object.assign(document.createElement('a'), { href: url, textContent: label }));
   for (const c in chips) chips[c].setAttribute('aria-pressed', c === k);
 }
-choose = speak;   // works even if 3D cannot start
+choose = speak; greet(); mark(0);
 
 let renderer;
-try { renderer = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: params.has('still') }); } catch { document.body.classList.add('flat'); say.querySelector('p').textContent = 'Pick a topic below and I will tell you about it.'; }
-if (renderer) start();
+try { renderer = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: params.has('still') }); } catch { document.body.classList.add('flat');  }
+if (renderer) start(); else { secs.forEach((el, i) => { el.style.background = i % 2 ? '#17161a' : RED; el.classList.add('in'); }); document.documentElement.dataset.ready = '1'; }
 
 function start() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
-  const scene = new T.Scene(); scene.background = new T.Color(C.grey); scene.fog = new T.Fog(C.grey, 24, 44);
+  const scene = new T.Scene(), rgb = h => new T.Vector3(...[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255));
+  const wipe = { a: { value: rgb(RED) }, b: { value: rgb(RED) }, p: { value: 1 }, res: { value: new T.Vector2(1, 1) } };
+  const WIPE = `uniform vec3 a,b;uniform float p;uniform vec2 res;vec3 bg(){float s=res.y/22.;vec2 g=mat2(.707,-.707,.707,.707)*gl_FragCoord.xy/s;float r=clamp(p*2.3-1.05*gl_FragCoord.y/res.y,0.,1.)*.84-.05;return mix(a,b,1.-smoothstep(r-.03,r+.03,length(fract(g)-.5)));}`;
+  const sky = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: wipe, depthTest: false, depthWrite: false, vertexShader: 'void main(){gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: WIPE + 'void main(){gl_FragColor=vec4(bg(),1.);}' })); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
   const cam = new T.PerspectiveCamera(30, 1, .1, 90);
   scene.add(new T.HemisphereLight('#ffffff', '#b9b3b6', 1.7)); const sun = new T.DirectionalLight('#fff', 2.1); sun.position.set(-5, 11, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 9, bottom: -6 }); sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; scene.add(sun);
+  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 9, bottom: -6 }); sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; scene.add(sun, sun.target);
   // floor with the pocket-square dots
-  const dc = document.createElement('canvas'); dc.width = dc.height = 128; const dg = dc.getContext('2d'); dg.fillStyle = C.grey; dg.fillRect(0, 0, 128, 128); dg.fillStyle = '#bcbcc1'; for (const [x, y] of [[32, 32], [96, 96]]) { dg.beginPath(); dg.arc(x, y, 9, 0, 7); dg.fill(); }
-  const dt = new T.CanvasTexture(dc); dt.colorSpace = T.SRGBColorSpace; dt.wrapS = dt.wrapT = T.RepeatWrapping; dt.repeat.set(80, 80); dt.anisotropy = 8;
-  const floor = new T.Mesh(new T.PlaneGeometry(90, 90), new T.MeshBasicMaterial({ map: dt })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
-  const sh = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ opacity: .22 })); sh.rotation.x = -Math.PI / 2; sh.position.y = .004; sh.receiveShadow = true; scene.add(sh);
+  const floor = new T.Mesh(new T.PlaneGeometry(220, 90), new T.ShaderMaterial({ uniforms: wipe, vertexShader: 'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
+    fragmentShader: WIPE + 'varying vec3 w;void main(){vec2 g=mat2(.707,-.707,.707,.707)*w.xz/.8;float d=length(fract(g)-.5),f=fwidth(d);float o=(1.-smoothstep(.19-f,.19+f,d))*(1.-smoothstep(3.,16.,-w.z));gl_FragColor=vec4(bg()*(1.-.12*o),1.);}' })); floor.rotation.x = -Math.PI / 2; floor.renderOrder = -9; scene.add(floor);
+  const sh = new T.Mesh(new T.PlaneGeometry(220, 60), new T.ShadowMaterial({ opacity: .22 })); sh.rotation.x = -Math.PI / 2; sh.position.y = .004; sh.receiveShadow = true; scene.add(sh);
 
   const box = (w, h, d) => new T.BoxGeometry(w, h, d), S = {}, hits = [];
   const X = { reports: -6.5, chat: -4.15, agents: -1.85, speed: 1.9, drone: 4.2, hoop: 6.45 };
   for (const k in X) {
     const g = new T.Group(); g.position.set(X[k], 0, -1.5); scene.add(g);
     const pad = new T.Mesh(new T.CylinderGeometry(1.12, 1.12, .07, 48), toon('#ffffff')); pad.position.y = .035; pad.receiveShadow = true; g.add(pad);
-    const hit = new T.Mesh(box(2.5, 3.4, 2.4), new T.MeshBasicMaterial({ visible: false })); hit.position.y = 1.6; hit.userData.k = k; g.add(hit); hits.push(hit); S[k] = { g, pad, on: 0, tick() {} };
+    const hit = new T.Mesh(box(2.5, 3.4, 2.4), new T.MeshBasicMaterial({ visible: false })); hit.position.y = 1.6; hit.userData.k = k; g.add(hit); hits.push(hit); S[k] = { g, pad, on: 0, size: 0, vel: 0, tick() {} };
   }
   const add = (k, ...m) => S[k].g.add(...m);
 
@@ -92,20 +106,37 @@ function start() {
     ballM = part(new T.SphereGeometry(.19, 28, 20), '#d9682b'); for (const r of [[0, 0], [Math.PI / 2, 0], [0, Math.PI / 2]]) { const s = part(new T.TorusGeometry(.19, .008, 6, 36), C.ink, 0, 0, 0, false); s.rotation.set(...r, 0); ballM.add(s); } scene.add(ballM);
   }
 
+  // a stepping stone for every month, with a ball for every role held that month
+  const ROLES = [['Samsung PRISM, computer vision intern', 0, 5, C.ink], ['CSIR-CSIO, project intern', 6, 22, C.suit2], ['Intel, AI research intern', 6, 8, C.white], ['MarketsandMarkets, technology intern', 13, 22, C.red], ['MarketsandMarkets, full-stack AI engineer', 23, 28, C.red]];
+  const sx = i => -26 + i * .6, months = [...Array(29)].map((_, i) => {
+    const g = new T.Group(); g.position.set(sx(i), 0, -.55); scene.add(g); const st = part(new T.CylinderGeometry(.25, .25, .1, 28), C.white, 0, .05, 0), up = new T.Group(); up.position.y = .1; g.add(st, up); up.scale.setScalar(.001);
+    const now = ROLES.filter(q => i >= q[1] && i <= q[2]); now.forEach((q, j) => up.add(part(new T.SphereGeometry(.24, 24, 18), q[3], 0, .27 + j * .5, 0))); return { g, up, now, v: 0, s: 0 };
+  });
+  const NAMES = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), when = $('#when'); let shown = -1, walkX = 0;
+  function month(i) { if (i === shown) return; shown = i; const m = i + 7, b = document.createElement('b'); b.textContent = `${NAMES[m % 12]} ${2024 + Math.floor(m / 12)}`; when.replaceChildren(b, ...months[i].now.flatMap((q, j) => j ? [document.createElement('br'), q[0]] : [q[0]])); }
+
   // ---- Shiv
-  const shiv = makeShiv(), J = shiv.J, me = shiv.root; me.position.set(0, 0, 1.5); me.scale.setScalar(.92); scene.add(me);
+  const shiv = makeShiv(), J = shiv.J, me = shiv.root; me.position.set(-30, 0, .45); me.scale.setScalar(.92); scene.add(me);
   const selfHit = new T.Mesh(box(1.4, 3.2, 1.2), new T.MeshBasicMaterial({ visible: false })); selfHit.position.y = 1.6; selfHit.userData.me = true; me.add(selfHit);
   const spot = k => { const s = X[k] < 0 ? 1 : -1; return new T.Vector3(X[k] + s * (k === 'hoop' ? 1.6 : k === 'agents' ? 1.6 : 1.3), 0, .45); };
   let at = null, want = null, arrived = false, since = 0, hop = 0, talkT = 0;
   const mouse = new T.Vector2(0, .1), ray = new T.Raycaster(); let hoverT;
-  choose = k => { if (k === want) return; want = k; at = spot(k); arrived = false; speak(k); talkT = 0; };
-  const pick = e => { mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(mouse, cam); const h = ray.intersectObjects([...hits, selfHit])[0]?.object.userData; canvas.classList.toggle('hot', !!h); return h; };
-  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const h = pick(e); clearTimeout(hoverT); if (h?.k) hoverT = setTimeout(() => choose(h.k), 110); });
-  canvas.addEventListener('pointerleave', () => clearTimeout(hoverT));
-  canvas.addEventListener('click', e => { const h = pick(e); if (h?.k) choose(h.k); else if (h?.me) hop = 1; });
+  let page = 0;
+  choose = k => { if (PAGES[page][0] !== 'play' || k === want) return; want = k; at = spot(k); arrived = false; speak(k); talkT = 0; };
+  function enter(i) {
+    page = i; mark(i); const [id, bg] = PAGES[i]; wipe.a.value = wipe.b.value; wipe.b.value = rgb(bg); wipe.p.value = 0; arrived = false; talkT = 0; walkX = 0;
+    if (id in X) { want = id; at = new T.Vector3(X[id] + (X[id] < 0 ? 1 : -1) * (id === 'hoop' ? 1.95 : 1.8), 0, .3); }
+    else if (id === 'career') { want = id; at = new T.Vector3(sx(0), 0, .6); }
+    else { want = null; at = id === 'play' ? new T.Vector3(0, 0, 1.5) : new T.Vector3(-30, 0, .45); if (id === 'play') greet(); }
+  }
+  const skipUI = e => e.target.closest?.('a,button,#say');
+  const pick = e => { mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); if (skipUI(e)) return null; ray.setFromCamera(mouse, cam); const h = ray.intersectObjects(PAGES[page][0] === 'play' ? [...hits, selfHit] : [selfHit])[0]?.object.userData; document.body.classList.toggle('hot', !!h); return h; };
+  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const h = pick(e); clearTimeout(hoverT); if (h?.k) hoverT = setTimeout(() => choose(h.k), 110); });
+  addEventListener('click', e => { const h = pick(e); if (h?.k) choose(h.k); else if (h?.me) hop = 1; });
 
   const pose = { aRx: 0, aRz: .12, fR: -.25, aLx: 0, aLz: -.12, fL: -.25 }, now = { ...pose };
   const POSES = {
+    career: t => ({ aLx: 0, aLz: -2.5, fL: -.3, aRx: 0, aRz: 2.5, fR: -.3 }),
     hello: t => ({ aRx: -.2, aRz: 2.5, fR: -.35 + Math.sin(t * 7) * .32, aLx: 0, aLz: -.12, fL: -.25 }),
     reports: t => ({ aLx: -1.5 + Math.sin(t * 2) * .2, aLz: -.75, fL: -.5, aRx: -1.1 + Math.sin(t * 2 + 1) * .2, aRz: .3, fR: -.9 }),
     chat: t => ({ aLx: -1.45, aLz: -.7 + Math.sin(t * 3) * .05, fL: -.12, aRx: 0, aRz: .15, fR: -.3 }),
@@ -114,23 +145,26 @@ function start() {
     drone: t => ({ aRx: -2.35, aRz: -.1, fR: -.15, aLx: -.2, aLz: -.75, fL: -1.7 }),
     hoop: (t, u) => u < .3 ? { aLx: -1.5, aLz: .12, fL: -1.5, aRx: -1.5, aRz: -.12, fR: -1.5 } : { aLx: -2.7, aLz: .05, fL: -.15, aRx: -2.7, aRz: -.05, fR: -.15 },
   };
-  const camX = { v: 0 }, look = new T.Vector3(), v = new T.Vector3(); let W, Hh, narrow;
+  const view = {}, look = new T.Vector3(), v = new T.Vector3(); let W, Hh, narrow;
   function size() { W = innerWidth; Hh = innerHeight; narrow = W < 760; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); }
   addEventListener('resize', size); size();
-  let yaw = 0, step = 0, prev = performance.now(), T0 = 0, moodNow = 'smile', bx = null, by = 0;
+  let started = false, yaw = 0, step = 0, prev = performance.now(), T0 = 0, moodNow = 'smile', bx = null, by = 0;
 
   function frame(dt, draw = true) {
+    const pn = pageNow(); if (pn !== page || !started) { started = true; enter(pn); } const id = PAGES[page][0]; wipe.p.value = calm ? 1 : Math.min(1, wipe.p.value + dt / .95);
     T0 += dt; const t = calm ? 1 : T0; since += dt; talkT += dt; let walk = 0, face = 0;
     if (at && !arrived) {
-      v.copy(at).sub(me.position); const d = v.length(), sp = 5.6 * dt;
+      v.copy(at).sub(me.position); const d = v.length(), sp = Math.max(5.6, d * 2.4) * dt;
       if (calm || d <= sp) { me.position.copy(at); arrived = true; since = 0; } else { me.position.addScaledVector(v.normalize(), sp); face = Math.atan2(v.x, v.z); walk = 1; }
     }
-    if (arrived) { const s = X[want] < 0 ? -1 : 1; face = want === 'speed' ? s * -.35 : s * .62; }
+    if (id === 'career' && arrived) {
+      walkX = calm ? 16.8 : Math.min(16.8, walkX + dt * 2); me.position.x = sx(0) + walkX; month(Math.min(28, Math.floor(walkX / .6 + .01))); if (walkX < 16.8) { walk = 1; face = 1.15; }
+    } else if (arrived && want) { const s = X[want] < 0 ? -1 : 1; face = want === 'speed' ? s * -.35 : s * .62; }
     if (want === 'hoop' && arrived) face = 2.2;
-    if (!want) face = calm ? 0 : mouse.x * .25;
+    if (!want && !walk) face = calm ? 0 : mouse.x * .25;
     yaw += (face - yaw) * Math.min(1, dt * 11); me.rotation.y = yaw;
     // legs
-    step += dt * 13; const run = arrived && want === 'speed' && !calm, g = walk || run ? 1 : 0, sw = Math.sin(run ? T0 * 15 : step) * g;
+    step += dt * (id === 'career' && arrived ? 9 : 13); const run = arrived && want === 'speed' && !calm, g = walk || run ? 1 : 0, sw = Math.sin(run ? T0 * 15 : step) * g;
     const L = (o, a, x) => { o.rotation.x += (x - o.rotation.x) * Math.min(1, dt * 18); };
     L(J.legL, 0, -sw * .8); L(J.legR, 0, sw * .8); L(J.shinL, 0, g * Math.max(0, sw) * 1.1); L(J.shinR, 0, g * Math.max(0, -sw) * 1.1);
     hop = Math.max(0, hop - dt * 1.7); const shot = want === 'hoop' && arrived ? (calm ? .75 : since % 2.6 / 2.6) : 0;
@@ -145,29 +179,39 @@ function start() {
     const up = want === 'drone' && arrived ? -.34 : want === 'hoop' && arrived ? -.28 : 0;
     J.head.rotation.y += ((walk ? 0 : want === 'hoop' ? 0 : (calm ? 0 : mouse.x * .4) - yaw * .55) - J.head.rotation.y) * Math.min(1, dt * 8);
     J.head.rotation.x += ((up || (calm ? 0 : -mouse.y * .16)) - J.head.rotation.x) * Math.min(1, dt * 8); J.head.rotation.z = Math.sin(t * 1.4) * .035;
-    moodNow = hop > 0 || want === 'agents' && arrived ? 'happy' : (walk || run || want === 'hoop' && shot < .5) ? 'focus' : 'smile';
+    moodNow = hop > 0 || (want === 'agents' || want === 'career') && arrived && !walk ? 'happy' : (walk || run || want === 'hoop' && shot < .5) ? 'focus' : 'smile';
     const talking = talkT < 4.5 && !calm; shiv.face.draw({ mood: moodNow, blink: !calm && T0 % 3.7 > 3.58, open: talking ? Math.round((.5 + .5 * Math.sin(T0 * 14)) * 4) / 5 : moodNow === 'focus' ? 0 : .8, lx: calm ? 0 : T.MathUtils.clamp(mouse.x * 9 - yaw * 4, -5, 5), ly: calm ? 0 : -mouse.y * 4 });
     // things
-    for (const k in S) { const s = S[k], to = k === want && arrived ? 1 : 0; s.on = calm ? to : s.on + (to - s.on) * Math.min(1, dt * 5); s.tick(t, s.on); s.pad.material.color.set(k === want ? C.red : '#ffffff'); }
+    for (const k in S) { const s = S[k], to = k === want && arrived ? 1 : 0, big = id === 'play' || k === id ? 1 : 0;
+      if (calm) s.size = big; else { s.vel += ((big - s.size) * 110 - s.vel * 12) * dt; s.size += s.vel * dt; } s.g.visible = s.size > .02; s.g.scale.setScalar(Math.max(.001, s.size)); s.on = calm ? to : s.on + (to - s.on) * Math.min(1, dt * 5); s.tick(t, s.on); s.pad.material.color.set(k === want && id === 'play' ? C.red : '#ffffff'); }
+    months.forEach((m, i) => { const to = id === 'career' && arrived && i <= walkX / .6 + .01 ? 1 : 0; if (calm) m.s = to; else { m.v += ((to - m.s) * 130 - m.v * 11) * dt; m.s += m.v * dt; } m.up.scale.setScalar(Math.max(.001, m.s)); m.g.visible = page < 2; });
+    ballM.visible = S.hoop.size > .6;
     if (want === 'hoop' && arrived) {
-      const a = me.localToWorld(v.set(0, shot < .3 ? 1.95 : 3.0, .5)), hx = X.hoop + .1, hz = -1.44, u = shot; ballM.visible = true;
+      const a = me.localToWorld(v.set(0, shot < .3 ? 1.95 : 3.0, .5)), hx = X.hoop + .1, hz = -1.44, u = shot;
       if (u < .38) ballM.position.copy(a); else if (u < .72) { const q = (u - .38) / .34; if (!ballM.from) ballM.from = a.clone(); const f = ballM.from; ballM.position.set(f.x + (hx - f.x) * q, f.y + (2.45 - f.y) * q + Math.sin(q * Math.PI) * 1.1, f.z + (hz - f.z) * q); } else { const q = (u - .72) / .28; ballM.position.set(hx, Math.max(.26, 2.45 - 5.2 * q * q * 1.6), hz + q * .5); }
       if (u < .38) ballM.from = null; ballM.rotation.x -= dt * 6;
     } else { ballM.position.set(X.hoop - .55, .26, -.95); ballM.from = null; }
-    // camera: wide on desktop, follows him on phones
-    const dist = narrow ? 15.5 : Math.max(13.5, 8.35 / Math.tan(T.MathUtils.degToRad(15)) / cam.aspect * .93); const goal = narrow ? me.position.x * .9 + (want ? X[want] * .1 : 0) : calm ? 0 : mouse.x * .5;
-    camX.v += (goal - camX.v) * (calm ? 1 : Math.min(1, dt * 4)); cam.position.set(camX.v, 3.9 + (calm ? 0 : mouse.y * .3), dist); look.set(narrow ? camX.v : camX.v * .4, narrow ? 1.75 : 2.35, 0); cam.lookAt(look);
+    // camera: close on each chapter, wide for the last one
+    const play = id === 'play', st = id in X; let gx, gy, fy, gd, ox, oy;
+    if (play) { gd = narrow ? 15.5 : Math.max(13.5, 8.35 / Math.tan(T.MathUtils.degToRad(15)) / cam.aspect * .93); gx = narrow ? me.position.x * .9 + (want ? X[want] * .1 : 0) : calm ? 0 : mouse.x * .5; gy = 3.9; fy = narrow ? 1.75 : 2.35; ox = oy = 0; }
+    else { gx = st ? (X[id] + at.x) / 2 : id === 'career' ? me.position.x + (arrived ? 0 : (at.x - me.position.x) * .5) : -30; gd = id === 'top' ? 8 : id === 'career' ? 11.5 : 10; if (narrow) gd *= st ? 1.55 : 1.35; else gd *= Math.max(1, 1.5 / cam.aspect); gy = 2.7; fy = 1.62; ox = narrow ? 0 : id === 'top' ? .23 : .21; oy = narrow ? .17 : id === 'career' ? .15 : .02; }
+    const e = (o, k, to, v) => { o[k] = o[k] === undefined || calm ? to : o[k] + (to - o[k]) * Math.min(1, dt * v); };
+    e(view, 'x', gx, id === 'career' && arrived ? 6 : 3.4); e(view, 'y', gy, 3.4); e(view, 'f', fy, 3.4); e(view, 'd', gd, 3); e(view, 'ox', ox, 3); e(view, 'oy', oy, 3);
+    const sway = calm || play ? 0 : mouse.x * .45; cam.position.set(view.x + sway, view.y + (calm ? 0 : mouse.y * .3), view.d); look.set(play && !narrow ? view.x * .4 : view.x, view.f, 0); cam.lookAt(look);
+    cam.setViewOffset(W, Hh, -W * view.ox, -Hh * view.oy, W, Hh); cam.updateMatrixWorld(); sun.position.set(view.x - 5, 11, 9); sun.target.position.set(view.x, 0, 0);
+    renderer.getDrawingBufferSize(wipe.res.value);
     if (draw) renderer.render(scene, cam);
-    if (!narrow) {
+    if (!narrow && play) {
       const h = v.set(me.position.x, jump + 3.42, me.position.z).project(cam), px = (h.x * .5 + .5) * W, py = (.5 - h.y * .5) * Hh, w = say.offsetWidth, hh = say.offsetHeight;
       const x = T.MathUtils.clamp(px - w / 2, 16, W - w - 16), y = Math.max(px - w / 2 < 420 ? 116 : 64, py - hh - 14); bx = bx === null ? x : bx + (x - bx) * Math.min(1, dt * 14); by = by ? by + (y - by) * Math.min(1, dt * 14) : y;
       say.style.transform = `translate(${bx}px,${by}px)`; say.style.setProperty('--tail', T.MathUtils.clamp(px - bx, 32, w - 32) + 'px');
     }
   }
   function loop(n) { const dt = Math.min(.05, (n - prev) / 1000); prev = n; frame(dt); requestAnimationFrame(loop); }
-  const show = params.get('show'); if (show in INFO) choose(show);
+  const show = params.get('show'), first = (params.has('page') && secs[+params.get('page')]) || (show in INFO ? secs[8] : location.hash && $(location.hash)); if (first) first.scrollIntoView({ behavior: 'instant' });
+  if (show in INFO) { frame(.01, false); choose(show); }
   const skip = +params.get('t'); if (skip) for (let i = 0; i < skip * 30; i++) frame(1 / 30, i > skip * 30 - 2);   // ?show=chat&t=4 jumps ahead, used for previews
   if (!params.has('still')) requestAnimationFrame(loop);
-  if (params.has('still')) window.demo = { choose: k => choose(k), step(n) { while (n--) frame(1 / 30, !n); } };
+  if (params.has('still')) window.demo = { choose: k => choose(k), page: i => secs[i].scrollIntoView({ behavior: 'instant' }), step(n) { while (n--) frame(1 / 30, !n); } };
   document.documentElement.dataset.ready = '1';
 }
