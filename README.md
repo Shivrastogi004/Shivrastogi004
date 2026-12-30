@@ -177,4 +177,4 @@ Try them live: [FinTrack](https://fin-track-financial-tracking-platfo.vercel.app
 
 <img src="assets/guide-contact.svg" width="100%" alt="Shiv: That's my story. What are you building?">
 
-If you are hiring for AI or full-stack engineering, email me at [rastogishiv004@gmail.com](mailto:rastogishiv004@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/shiv-rastogi-8285a5239/).
+If you are hiring for AI or full-stack engineering, email me at [rastogishiv004@gmail.com](mailto:rastogishiv004@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/shiv-rastogi-8285a5239/). You can also [download my CV](https://shivrastogi.vercel.app/Shiv_Rastogi_Resume.pdf).
