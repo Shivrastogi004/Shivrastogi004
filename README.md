@@ -119,6 +119,7 @@ At MarketsandMarkets I build RAG over the research reports the company has alrea
 | **RAG** | Retrieval over published research reports, so answers come from them |
 | **LLM agents and tool calling** | A market-sizing agent that applies the research team's rules to published market data |
 | **Agentic workflows** | Scheduled agents that do the research, produce micro-artifacts and notify the user |
+| **LLM observability with Langfuse** | Tracing LLM calls to debug them, and benchmarking the results |
 | **Evaluating AI output** | Validating market-sizing results with the research team |
 | **LLM performance** | 70% less processing time, using gevent and Redis |
 | **LLM products** | A chat widget and backend that stream answers live over WebSockets |
@@ -140,7 +141,7 @@ The map lights up one place at a time and shows the skills behind it.
 
 | | |
 |:--|:--|
-| **AI** | LLM agents, RAG, tool calling, LangChain, Qdrant |
+| **AI** | LLM agents, RAG, tool calling, LangChain, Langfuse, Qdrant |
 | **Backend** | Python, FastAPI, Django, Node.js, Express.js, WebSockets, Celery, gevent |
 | **Data** | MongoDB, Redis, SQL, Firebase |
 | **Frontend** | React, Next.js, TypeScript |
